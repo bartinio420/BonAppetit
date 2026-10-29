@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bon Appetit - Crear cuenta</title>
+  <link rel="icon" href="img/icono.png">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="pagina-login">
+  <form class="panel caja-login ancha" id="form-registro" novalidate>
+    <img src="img/logo.png" alt="Bon Appetit - Platos que hacen feliz">
+    <h2>Crear cuenta</h2>
+    <label class="campo">Nombre completo
+      <input type="text" name="nombre" maxlength="80" autocomplete="name" autofocus>
+      <span class="msg">Ingrese su nombre (2 a 80 caracteres)</span>
+    </label>
+    <label class="campo">RUT
+      <input type="text" name="rut" placeholder="12.345.678-5" autocomplete="off">
+      <span class="msg">RUT no válido</span>
+    </label>
+    <label class="campo">Correo electrónico
+      <input type="email" name="correo" maxlength="120" autocomplete="email">
+      <span class="msg">Correo no válido</span>
+    </label>
+    <label class="campo">Contraseña
+      <input type="password" name="clave" autocomplete="new-password">
+      <span class="msg">Mínimo 8 caracteres, con letras y números</span>
+    </label>
+
+    <div id="campos-perfil"></div>
+
+    <label class="campo check">
+      <span style="display:flex;gap:8px;align-items:center">
+        <input type="checkbox" name="consentimiento">
+        Acepto que Bon Appetit use mis alergias y preferencias para recomendarme platos.
+      </span>
+      <span class="msg">Debe aceptar para guardar sus alergias</span>
+    </label>
+
+    <p class="error-login" id="error-registro" role="alert" hidden></p>
+    <button class="boton primario ancho" type="submit">Crear cuenta</button>
+    <p class="suave" style="margin-top:14px">¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a></p>
+  </form>
+  <script src="js/validacion.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/campos-perfil.js"></script>
+  <script src="js/registro.js"></script>
+</body>
+</html>

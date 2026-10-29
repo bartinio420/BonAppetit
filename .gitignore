@@ -1,0 +1,9 @@
+# Binarios y datos locales
+*.exe
+*.dll
+*.o
+*.db
+BonAppetit/libs/sqlite3.*
+BonAppetit/libs/httplib.h
+# Temporales de Office
+~$*

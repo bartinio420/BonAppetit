@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bon Appetit - Administración</title>
+  <link rel="icon" href="img/icono.png">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <div class="principal">
+    <header class="barra"><div><h1>Modelo de recomendación</h1>
+      <p class="suave">Reentrena la IA con las calificaciones y comentarios de los clientes.</p></div></header>
+    <main>
+      <div class="panel" style="max-width:560px">
+        <button class="boton primario" id="entrenar" type="button">Entrenar modelo</button>
+        <p class="error-login" id="resultado" role="alert" hidden style="margin-top:14px"></p>
+      </div>
+    </main>
+  </div>
+  <script src="js/validacion.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

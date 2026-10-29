@@ -1,0 +1,921 @@
+Issue Id,Parent,Issue Type,Summary,Description,Story Points,Labels,Labels,Labels,Fix Version,Sprint,Responsable
+E1,,Épica,Gestión y planificación del proyecto,"EDT 1. PMP, requerimientos, repositorio y ambientes, contratación y cierre.",,,,,,,Adolfo Aracena
+E2,,Épica,Datos y arquitectura del sistema,"EDT 2. Matriz de alérgenos, diseño, base de datos y seguridad y protección de datos.",,,,,,,Bastián Salvo
+E3,,Épica,Motor de recomendación,"EDT 3. Filtro de seguridad de alérgenos, módulo de IA y mejora del modelo.",,,,,,,Benjamín Quezada
+E4,,Épica,Sitio web,"EDT 4. UX/UI, sitio institucional, recomendador para el cliente y panel de administración.",,,,,,,Sebastián Prieto
+E5,,Épica,Validación y puesta en producción,"EDT 5. Validación, despliegue, capacitación, manuales y marcha blanca.",,,,,,,Adolfo Aracena
+E6,,Épica,"Operación del local: inventario, pedidos, mesas y ventas",Requisitos del documento Requisitos que no aparecen en la EDT ni en el cronograma del PMP. El Product Owner decide si entran y en qué sprint.,,requisitos,,,,,Adolfo Aracena
+S0-1,E1,Tarea,[1.1.1] Redacción del documento PMP,Entregable: PMP aprobado en el Hito 0.,5,sprint-0,,,Hito 0,BA Sprint 0,Adolfo Aracena
+S0-2,E1,Tarea,[1.2.1] Reuniones de levantamiento con Bon Appetit y cocina,Entregable: actas de las reuniones con los requerimientos levantados.,2,sprint-0,,,Hito 0,BA Sprint 0,Adolfo Aracena
+S0-3,E1,Tarea,[1.4.1] Firma de contrato y definición de hitos de pago,Entregable: contrato firmado con los 4 hitos de pago.,1,sprint-0,,,Hito 0,BA Sprint 0,Adolfo Aracena
+S0-4,E1,Tarea,[1.1.2] Creación del proyecto en Jira para control de sprints,"Proyecto Scrum en Jira con épicas, releases (hitos) y tablero configurado.",1,sprint-0,,,Hito 0,BA Sprint 0,Adolfo Aracena
+S0-5,E1,Tarea,[1.3.1] Inicialización del control de versiones y reglas de ramas,Repositorio Git creado con rama principal protegida y PR obligatorio.,1,sprint-0,,,Hito 0,BA Sprint 0,Bastián Salvo
+S0-6,E1,Tarea,"[1.4.2] Contratación de hosting, dominio y licencias",Servicios contratados y accesos compartidos con el equipo.,1,sprint-0,,,Hito 0,BA Sprint 0,Adolfo Aracena
+S0-7,E1,Tarea,"[1.1.3] Capacitación de integrantes del equipo (Scrum, stack y API de IA)",Inducción de Scrum dictada por el Scrum Master al equipo y al Product Owner.,2,sprint-0,,,Hito 0,BA Sprint 0,Adolfo Aracena
+S0-8,E1,Tarea,[1.2.2] Creación de la primera tanda de historias de usuario,"Product Backlog inicial con historias en formato ""Como... quiero... para..."".",3,sprint-0,,,Hito 0,BA Sprint 0,Adolfo Aracena
+S0-9,E1,Tarea,[1.3.2] Configuración de ambientes de desarrollo y staging,Ambiente de desarrollo local y staging accesibles para todo el equipo.,3,sprint-0,,,Hito 0,BA Sprint 0,Sebastián Prieto
+S0-10,E2,Tarea,[2.1.1] Capacitación del Encargado de Cocina en el formato de la matriz,El Encargado de Cocina sabe llenar la Matriz de Alérgenos con el formato que necesita el sistema.,1,sprint-0,alergenos,,Hito 0,BA Sprint 0,Benjamín Quezada
+S0-11,E1,Tarea,[1.4.4] Compra de hardware de prueba,Hardware de prueba disponible para el equipo.,1,sprint-0,,,Hito 0,BA Sprint 0,Adolfo Aracena
+S0-12,E2,Tarea,[2.1.2] Levantamiento de platos e ingredientes (restaurante y food truck),Listado completo de platos e ingredientes de ambos locales.,3,sprint-0,alergenos,,Hito 0,BA Sprint 0,Benjamín Quezada
+S0-13,E2,Tarea,[2.2.1] Diseño de la arquitectura (sitio web + módulo de IA),Entregable: documento de arquitectura base.,5,sprint-0,,,Hito 0,BA Sprint 0,Bastián Salvo
+S0-14,E1,Tarea,[1.2.3] Creación de criterios de aceptación para historias de usuario,Cada historia del backlog inicial tiene criterios en formato Gherkin (Dado / Cuando / Entonces).,2,sprint-0,,,Hito 0,BA Sprint 0,Adolfo Aracena
+S0-15,E1,Tarea,[1.1.4] Definición de la Definition of Done,"DoD acordada por el equipo: PR revisado, criterios cumplidos, pruebas pasando, validación de cocina si lleva la etiqueta alergenos y demo en staging.",1,sprint-0,,,Hito 0,BA Sprint 0,Adolfo Aracena
+S1-1,E2,Tarea,[2.1.3] Clasificación de alérgenos y trazas por plato,Matriz de Alérgenos del Menú con alérgenos y trazas de cada plato.,5,sprint-1,alergenos,,Hito 1,BA Sprint 1,Benjamín Quezada
+S1-2,E2,Tarea,[2.2.2] Diseño de clases para gestión del menú y alérgenos,Diagrama de clases del menú y alérgenos (docs/diagramas.md).,2,sprint-1,,,Hito 1,BA Sprint 1,Bastián Salvo
+S1-3,E4,Tarea,[4.1.1] Wireframes del sitio y del flujo de recomendación,Wireframes de las pantallas principales y del flujo de recomendación.,3,sprint-1,,,Hito 1,BA Sprint 1,Sebastián Prieto
+S1-4,E2,Tarea,[2.3.1] Diseño del modelo entidad-relación,"Modelo ER con menú, ingredientes, alérgenos, clientes y perfiles.",2,sprint-1,,,Hito 1,BA Sprint 1,Bastián Salvo
+S1-5,E2,Tarea,"[2.3.2] Implementación de tablas de platos, ingredientes y alérgenos",Tablas creadas en la base de datos con sus relaciones.,3,sprint-1,alergenos,,Hito 1,BA Sprint 1,Bastián Salvo
+S1-6,E2,Tarea,[2.1.4] Validación de la matriz por el Encargado de Cocina,Matriz firmada como validada por el Encargado de Cocina.,1,sprint-1,alergenos,,Hito 1,BA Sprint 1,Adolfo Aracena
+S1-7,E2,Tarea,[2.3.3] Carga inicial de la matriz validada,La base de datos contiene la matriz validada completa.,2,sprint-1,alergenos,,Hito 1,BA Sprint 1,Sebastián Prieto
+S2-1,E4,Tarea,[4.1.2] Prototipo navegable,Entregable del Hito 1: prototipo navegable UX/UI.,5,sprint-2,,,Hito 1,BA Sprint 2,Sebastián Prieto
+S2-4,E4,Tarea,"[4.1.3] Estandarización de fuentes, colores e identidad visual",Guía de estilo aplicada a todo el sitio.,2,sprint-2,,,Hito 1,BA Sprint 2,Sebastián Prieto
+S3-1,E2,Tarea,[2.2.3] Diseño de clases y secuencia del flujo de recomendación,Diagramas de clases y de secuencia del flujo de recomendación (docs/diagramas.md).,2,sprint-3,,,Hito 1,BA Sprint 3,Benjamín Quezada
+S3-2,E3,Tarea,[3.1.1] Diseño de reglas de exclusión (alérgenos y trazas),Documento con las reglas fijas que excluyen platos por alérgeno o traza.,3,sprint-3,alergenos,,Hito 1,BA Sprint 3,Benjamín Quezada
+S3-3,E4,Historia,"[4.2.1] Páginas de la empresa, el restaurante y el food truck","Como visitante quiero conocer la empresa, el restaurante y el food truck para saber dónde y cuándo puedo comer.
+Dado el sitio público, cuando entro a la página del restaurante, entonces veo su dirección, horario y fotos.
+Dado el sitio público, cuando entro a la página del food truck, entonces veo su ubicación y horario.",3,sprint-3,,,Hito 1,BA Sprint 3,Sebastián Prieto
+S3-4,E3,Historia,[3.1.2] Filtro de alérgenos basado en reglas,"Como cliente con alergias quiero que el sistema descarte los platos que contienen mis alérgenos para no correr riesgo al pedir.
+Dado un cliente que declara alergia al maní, cuando pide platos seguros, entonces ningún plato con maní ni con trazas de maní aparece en la lista.
+Dado un plato cuyos alérgenos no están validados por el Encargado de Cocina, cuando se aplica el filtro, entonces el plato se trata como no seguro y se excluye.
+Dado un cliente sin alergias declaradas, cuando pide platos, entonces ve todos los platos disponibles.",8,sprint-3,alergenos,,Hito 1,BA Sprint 3,Bastián Salvo
+S3-5,S3-4,Subtarea,[3.1.3] Pruebas automáticas plato × alérgeno,"Entregable del Hito 1: informe de pruebas automáticas que cruza todos los platos con todos los alérgenos y trazas, con cero falsos negativos.",,sprint-3,alergenos,,Hito 1,BA Sprint 3,Benjamín Quezada
+S3-6,E4,Historia,[4.2.2] Menú público con información de alérgenos,"Como visitante quiero ver los alérgenos de cada plato del menú para decidir antes de ir al local.
+Dado un plato con gluten y lácteos, cuando abro el menú público, entonces veo ambos alérgenos junto al plato.
+Dado cualquier página del menú, cuando la abro, entonces veo el mensaje de advertencia de que la información es orientativa.",5,sprint-3,alergenos,,Hito 1,BA Sprint 3,Sebastián Prieto
+S4-1,E1,Tarea,[1.4.3] Contratación de la API de IA y base de datos vectorial,Cuentas y claves de la API de IA y de la base vectorial disponibles para el equipo.,1,sprint-4,,,Hito 2,BA Sprint 4,Adolfo Aracena
+S4-2,E2,Tarea,[2.2.4] Diseño de la integración con el módulo de IA,Diagrama de cómo el sitio llama al módulo de IA después del filtro de reglas.,3,sprint-4,,,Hito 2,BA Sprint 4,Benjamín Quezada
+S4-3,RQF20,Subtarea,[4.3.1] Formulario de ingreso del perfil de restricciones,"Como cliente quiero indicar mis alergias y restricciones para recibir solo platos seguros para mí.
+Dado el recomendador, cuando marco mis alérgenos y restricciones, entonces el sistema los usa para filtrar.
+Dado el formulario, cuando no marco ninguna alergia, entonces el sistema me pide confirmar que no tengo alergias.",,sprint-4,alergenos,,Hito 2,BA Sprint 4,Sebastián Prieto
+S4-4,E3,Tarea,[3.2.1] Integración de la API del modelo de lenguaje,El backend envía los platos ya filtrados al modelo de lenguaje y recibe su respuesta.,8,sprint-4,,,Hito 2,BA Sprint 4,Benjamín Quezada
+S4-6,RQF20,Subtarea,[4.3.3] Mensaje de advertencia visible para el cliente,"Como cliente quiero ver una advertencia clara para saber que debo confirmar con el personal si mi alergia es severa.
+Dado cualquier pantalla de recomendaciones, cuando se muestra, entonces la advertencia es visible sin hacer scroll.",,sprint-4,alergenos,,Hito 2,BA Sprint 4,Sebastián Prieto
+S5-1,E2,Tarea,[2.2.5] Diseño de clases para cuentas de cliente y perfiles,Diagrama de clases de cuentas de cliente y perfiles de restricción.,2,sprint-5,,,Hito 2,BA Sprint 5,Bastián Salvo
+S5-3,E3,Tarea,[3.2.2] Configuración de la base de datos vectorial,Base vectorial configurada y cargada con los platos del menú.,5,sprint-5,,,Hito 2,BA Sprint 5,Benjamín Quezada
+S5-4,E2,Tarea,[2.3.4] Implementación de tablas de clientes y perfiles de restricción,Tablas de clientes y perfiles creadas con sus relaciones.,3,sprint-5,privacidad,,Hito 2,BA Sprint 5,Bastián Salvo
+S6-1,E3,Historia,[3.2.3] Ordenamiento y explicación de platos seguros,"Como cliente quiero que los platos seguros vengan ordenados y con una explicación para entender por qué me los recomiendan.
+Dado una lista de platos seguros, cuando la IA la procesa, entonces cada plato trae una explicación breve.
+Dado la respuesta de la IA, cuando se muestra, entonces los platos están ordenados por relevancia para mi perfil.",8,sprint-6,,,Hito 2,BA Sprint 6,Benjamín Quezada
+S6-2,E3,Historia,[3.2.4] Control que impide a la IA salirse del filtro,"Como cliente con alergias quiero que la IA nunca me recomiende un plato que el filtro descartó para estar siempre seguro.
+Dado que la IA devuelve un plato fuera de la lista filtrada, cuando se arma la respuesta, entonces ese plato se descarta.
+Dado que la IA no responde, cuando se arma la respuesta, entonces se muestra la lista filtrada sin ordenar.",5,sprint-6,alergenos,,Hito 2,BA Sprint 6,Benjamín Quezada
+S6-3,E4,Historia,[4.3.5] Integración del recomendador con el módulo de IA,"Como cliente quiero que el recomendador del sitio use la IA para recibir sugerencias explicadas.
+Dado un perfil ingresado, cuando pido recomendaciones, entonces el sitio muestra los platos ordenados y explicados por la IA.
+Dado cualquier resultado, cuando se muestra, entonces todos los platos pasaron por el filtro de alérgenos.",5,sprint-6,alergenos,,Hito 2,BA Sprint 6,Sebastián Prieto
+S7-1,E3,Tarea,[3.3.1] Preparación del dataset,Dataset limpio para ajustar el modelo de recomendación.,5,sprint-7,,,Hito 3,BA Sprint 7,Benjamín Quezada
+S7-3,E3,Tarea,[3.3.3] Pipeline de feedback de clientes,El feedback guardado se procesa y queda disponible para ajustar el modelo.,5,sprint-7,,,Hito 3,BA Sprint 7,Bastián Salvo
+S8-1,E2,Tarea,[2.4.3] Política de retención y eliminación de datos (implementa RQF22),"Como cliente quiero poder eliminar mi cuenta y mis datos de alergias para ejercer mi derecho sobre mis datos.
+Dado un cliente con cuenta, cuando solicita eliminarla, entonces sus datos de alergias se borran.
+Dado datos que superan el plazo de retención definido, cuando corre la limpieza, entonces se eliminan.",3,sprint-8,privacidad,,Hito 3,BA Sprint 8,Sebastián Prieto
+S8-2,E3,Tarea,[3.3.2] Ajuste (fine-tuning) del modelo,Modelo ajustado con el dataset y comparado contra la versión anterior.,8,sprint-8,,,Hito 3,BA Sprint 8,Benjamín Quezada
+S8-3,E2,Tarea,[2.4.4] Auditoría de seguridad y pentesting,Entregable del Hito 3: informe de auditoría de seguridad.,5,sprint-8,privacidad,,Hito 3,BA Sprint 8,Bastián Salvo
+S9-1,E5,Tarea,[5.1.1] Validación cruzada de resultados con el Encargado de Cocina,"Entregable del Hito 3: informe de pruebas del módulo de IA con al menos 20 perfiles de alergias, cero falsos negativos.",5,sprint-9,alergenos,,Hito 3,BA Sprint 9,Benjamín Quezada
+S9-2,E5,Tarea,[5.1.3] Pruebas en navegadores y dispositivos,Sitio probado en los navegadores y dispositivos definidos.,3,sprint-9,,,Hito 3,BA Sprint 9,Sebastián Prieto
+S9-3,E5,Tarea,[5.3.1] Manual de usuario para el cliente final,Entregable del Hito 3: manual de usuario.,2,sprint-9,,,Hito 3,BA Sprint 9,Adolfo Aracena
+S9-4,E5,Tarea,[5.1.2] Pruebas de usuario (UAT) con personal de Bon Appetit,Entregable del Hito 3: informe de UAT.,5,sprint-9,,,Hito 3,BA Sprint 9,Bastián Salvo
+S9-5,E5,Tarea,[5.3.2] Manual de administración,Entregable del Hito 3: manual de administración.,3,sprint-9,,,Hito 3,BA Sprint 9,Adolfo Aracena
+S10-1,E5,Tarea,[5.2.1] Eliminación de datos de prueba,La base de producción no contiene datos de prueba.,1,sprint-10,,,Hito 3,BA Sprint 10,Bastián Salvo
+S10-2,E5,Tarea,[5.2.2] Publicación en producción (dominio y SSL),Entregable del Hito 3: sitio publicado en producción con dominio y SSL.,3,sprint-10,,,Hito 3,BA Sprint 10,Sebastián Prieto
+S10-3,E5,Tarea,[5.3.3] Capacitación operativa del personal de Bon Appetit,Entregable del Hito 3: registro de capacitación.,3,sprint-10,,,Hito 3,BA Sprint 10,Adolfo Aracena
+S10-4,E5,Tarea,[5.4.1] Lanzamiento oficial al público,Sitio anunciado y abierto al público.,1,sprint-10,,,Hito 3,BA Sprint 10,Adolfo Aracena
+MB-1,E5,Tarea,[5.4] Marcha blanca: 4 semanas de operación supervisada,Corrección de incidencias durante la operación supervisada.,,marcha-blanca,,,Cierre,,Adolfo Aracena
+MB-2,E1,Tarea,"[1.5] Entrega de documentación técnica, código fuente y accesos","Entregable de cierre: código fuente, diagramas, credenciales y accesos.",,marcha-blanca,,,Cierre,,Adolfo Aracena
+MB-3,E1,Tarea,[1.5] Firma del acta de recepción conforme,Entregable de cierre: acta de recepción conforme.,,marcha-blanca,,,Cierre,,Adolfo Aracena
+MB-4,E1,Tarea,[1.5] Retrospectiva final e informe de lecciones aprendidas,Entregable de cierre: informe de cierre y lecciones aprendidas.,,marcha-blanca,,,Cierre,,Adolfo Aracena
+RQF01,E4,Historia,[RQF01 · 4.4.1] Inicio de sesión,"Origen: documento Requisitos, RQF01.
+
+Como usuario de la plataforma, quiero poder iniciar sesión con mi RUT y mi contraseña para poder acceder a las funcionalidades del sistema que corresponden a mi rol.
+
+Criterios de aceptación:
+Escenario 1: Inicio de sesión exitoso
+Dado que el usuario se encuentra en la página de inicio de sesión
+Y tiene una cuenta activa registrada con el RUT “12.345.678-5” y la contraseña “Contraseña123”
+Y hace clic en el botón “Iniciar sesión”
+Entonces el sistema debe realizar una conexión con la base de datos, buscar el RUT del usuario, generar el hash de la contraseña ingresada y verificar que coincida exactamente con la contraseña cifrada almacenada en la base de datos.
+Y debe generar un token de sesión y redirigir al usuario a la página principal correspondiente a su rol.
+
+Escenario 2: Inicio de sesión con RUT inexistente o contraseña incorrecta
+Dado que el usuario se encuentra en la página de inicio de sesión
+Cuando ingresa un RUT registrado, pero con una contraseña que no coincide con la almacenada en la base de datos
+O ingresa un RUT que no está registrado
+Y hace clic en el botón “Iniciar sesión”
+Entonces el sistema debe realizar una conexión con la base de datos y, al verificar que las credenciales no coinciden o no existen, debe rechazar el acceso.
+Y debe mostrar el mensaje “RUT o contraseña incorrectos”.
+
+Escenario 3: Inicio de sesión con algún campo en blanco
+Dado que el usuario se encuentra en la página de inicio de sesión
+Y deja algún campo vacío (RUT o contraseña)
+Y hace clic en el botón “Iniciar sesión”
+Entonces el sistema no debe realizar ninguna consulta a la base de datos
+Y debe resaltar los campos vacíos en rojo y mostrar el mensaje de error “Debe rellenar todos los campos”.",3,sprint-2,,requisitos,Hito 1,BA Sprint 2,Bastián Salvo
+RQF02,E4,Historia,[RQF02] Recuperar contraseña,"Origen: documento Requisitos, RQF02.
+
+Como usuario de la plataforma, quiero poder recuperar el acceso a mi cuenta ingresando mi RUT para poder definir una nueva contraseña cuando la olvide.
+
+Criterios de aceptación:
+Escenario 1: Solicitud de recuperación exitosa
+Dado que el usuario se encuentra en la página “Recuperar contraseña”
+Y tiene una cuenta registrada con el RUT “12.345.678-5”
+Cuando ingresa su RUT y hace clic en el botón “Enviar enlace”
+Entonces el sistema debe buscar el RUT en la base de datos, generar un enlace único con un tiempo de expiración de 15 minutos y enviarlo al correo vinculado a ese RUT.
+Y debe mostrar el mensaje “Si el RUT está registrado, recibirá un correo con las instrucciones”.
+
+Escenario 2: Definir la nueva contraseña con un enlace válido
+Dado que el usuario recibió el enlace de recuperación hace menos de 15 minutos
+Cuando abre el enlace, ingresa la nueva contraseña “NuevaClave456” y la confirma
+Y hace clic en el botón “Guardar”
+Entonces el sistema debe generar el hash de la nueva contraseña y guardarlo en la base de datos.
+Y debe invalidar el enlace y redirigir al usuario a la página de inicio de sesión con el mensaje “Su contraseña ha sido actualizada”.
+
+Escenario 3: Enlace vencido o ya utilizado
+Dado que el usuario abre un enlace de recuperación generado hace más de 15 minutos
+O abre un enlace que ya fue utilizado
+Entonces el sistema no debe permitir cambiar la contraseña
+Y debe mostrar el mensaje “El enlace expiró o ya fue utilizado” y ofrecer la opción de solicitar uno nuevo.",,,,requisitos,,,
+RQF03,E4,Historia,[RQF03] Cerrar sesión,"Origen: documento Requisitos, RQF03.
+
+Como usuario de la plataforma, quiero poder cerrar mi sesión, y que se cierre sola si dejo de usarla, para que nadie más use mi cuenta en los equipos compartidos del local.
+
+Criterios de aceptación:
+Escenario 1: Cierre de sesión manual
+Dado que el usuario tiene una sesión iniciada
+Cuando hace clic en el botón “Cerrar sesión”
+Entonces el sistema debe invalidar el token de sesión en la base de datos
+Y debe redirigir al usuario a la página de inicio de sesión.
+
+Escenario 2: Cierre de sesión por inactividad
+Dado que el usuario tiene una sesión iniciada
+Y pasan 15 minutos sin que realice ninguna acción
+Entonces el sistema debe cerrar la sesión automáticamente e invalidar el token
+Y al volver a la pantalla, el usuario debe ver la página de inicio de sesión con el mensaje “Su sesión se cerró por inactividad”.
+
+Escenario 3: Intento de acceso después de cerrar sesión
+Dado que el usuario cerró su sesión
+Cuando intenta volver a una página interna del sistema (por ejemplo, con el botón “Atrás” del navegador)
+Entonces el sistema debe rechazar el token invalidado
+Y debe redirigir al usuario a la página de inicio de sesión.",,,,requisitos,,,
+RQF04,E4,Historia,[RQF04 · 4.3.4] Registro de personal,"Origen: documento Requisitos, RQF04.
+
+Como encargado de Recursos Humanos, quiero registrar a los nuevos funcionarios con sus datos personales y su rol para que puedan acceder al sistema con los permisos que les corresponden. Como cliente, quiero crear mi propia cuenta e indicar mis alergias para poder usar la plataforma y recibir recomendaciones seguras.
+
+Criterios de aceptación:
+Escenario 1: Registro exitoso de un funcionario
+Dado que el usuario con rol Recursos Humanos se encuentra en el formulario “Nuevo funcionario”
+Cuando ingresa nombres, apellidos, RUT “15.678.234-K”, teléfono, contacto de emergencia, género, fecha de nacimiento y correo electrónico
+Y selecciona uno de los roles internos: “Administrador”, “Jefe de local”, “Garzón”, “Cocina”, “Cajero”, “Operador de food truck” o “Recursos Humanos”
+Y hace clic en el botón “Registrar”
+Entonces el sistema debe validar el formato de cada dato y verificar en la base de datos que el RUT y el correo no estén registrados
+Y debe crear la cuenta con el rol seleccionado, dándole acceso solo a las funciones de ese rol (RQNF07)
+Y debe mostrar el mensaje “El funcionario ha sido registrado correctamente”.
+
+Escenario 2: Registro de un cliente desde la plataforma
+Dado que una persona se encuentra en la página “Crear cuenta”
+Cuando ingresa nombres, apellidos, RUT o DNI, teléfono, correo electrónico y contraseña, dejando vacíos el contacto de emergencia y el género
+Y en el apartado “Alergias” marca los alérgenos que le afectan (por ejemplo, “Maní” y “Lácteos”) o la opción “No tengo alergias”
+Y hace clic en el botón “Crear cuenta”
+Entonces el sistema debe crear la cuenta con el rol “Cliente” sin intervención de Recursos Humanos
+Y debe guardar la contraseña cifrada y las alergias del cliente en la base de datos, junto con su consentimiento para usar esa información (RQF22)
+Y el recomendador (RQF20) no debe sugerirle platos que contengan esos alérgenos
+Y debe redirigir al usuario a la página de inicio de sesión.
+
+Escenario 3: RUT o correo ya registrado
+Dado que el usuario se encuentra en un formulario de registro
+Cuando ingresa un RUT o un correo electrónico que ya existe en la base de datos
+Y hace clic en el botón de registro
+Entonces el sistema no debe crear la cuenta
+Y debe mostrar el mensaje “El RUT o el correo ya se encuentran registrados”.
+
+Escenario 4: Registro con campos obligatorios en blanco
+Dado que el usuario se encuentra en un formulario de registro
+Y deja vacío algún campo obligatorio para el rol que está registrando
+O, si está creando una cuenta de cliente, no completa el apartado “Alergias” (debe marcar sus alergias o la opción “No tengo alergias”)
+Y hace clic en el botón de registro
+Entonces el sistema no debe realizar ninguna consulta a la base de datos
+Y debe resaltar los campos vacíos en rojo y mostrar el mensaje “Debe rellenar todos los campos obligatorios”.",5,sprint-5,privacidad,requisitos,Hito 2,BA Sprint 5,Sebastián Prieto
+RQF05,E4,Historia,[RQF05] Visualizar información de usuario,"Origen: documento Requisitos, RQF05.
+
+Como usuario de la plataforma, quiero ver mi información personal para revisar que mis datos estén correctos y, si es necesario, modificarlos.
+
+Criterios de aceptación:
+Escenario 1: Visualización exitosa
+Dado que el usuario tiene una sesión iniciada
+Cuando hace clic en la opción “Mi perfil”
+Entonces el sistema debe consultar en la base de datos la información del usuario asociado al token de sesión
+Y debe mostrar sus nombres, apellidos, RUT o DNI, contacto de emergencia, género, fecha de nacimiento, correo electrónico, rol y teléfono
+Y debe mostrar el botón “Modificar datos” que lleva a lo descrito en el RQF06.
+
+Escenario 2: Cliente con datos opcionales sin completar
+Dado que el usuario es un cliente que no ingresó contacto de emergencia ni género
+Cuando entra a “Mi perfil”
+Entonces el sistema debe mostrar esos campos con el texto “No informado”.
+
+Escenario 3: Intento de ver la información de otro usuario
+Dado que el usuario tiene una sesión iniciada
+Cuando intenta abrir el perfil de otro usuario modificando la dirección de la página
+Entonces el sistema debe negar el acceso
+Y debe mostrar el mensaje “No tiene permiso para ver esta información”.",,,,requisitos,,,
+RQF06,E4,Historia,[RQF06] Modificar usuario,"Origen: documento Requisitos, RQF06.
+
+Como usuario de la plataforma, quiero modificar mi teléfono, contacto de emergencia y correo electrónico, y solicitar el cambio de mis datos personales, para mantener mi información actualizada. Como cliente, además quiero actualizar mis alergias para que las recomendaciones sigan siendo seguras.
+
+Criterios de aceptación:
+Escenario 1: Modificación exitosa del teléfono
+Dado que el usuario se encuentra en la página “Modificar datos”
+Cuando cambia su teléfono por “+56 9 1234 5678”
+Y hace clic en el botón “Guardar”
+Entonces el sistema debe validar el formato del teléfono y guardar el cambio en la base de datos
+Y debe registrar en el historial de modificaciones el dato anterior, el dato nuevo, el usuario responsable y la fecha y hora del cambio
+Y debe mostrar el mensaje “Sus datos han sido actualizados”.
+
+Escenario 2: Cambio de correo con código de verificación
+Dado que el usuario se encuentra en la página “Modificar datos”
+Cuando cambia su correo por “nuevocorreo@gmail.com” y hace clic en el botón “Guardar”
+Entonces el sistema debe enviar un código de verificación al nuevo correo
+Y solo debe guardar el cambio cuando el usuario ingrese el código correcto
+Y si el código es incorrecto, debe mostrar el mensaje “El código de verificación no es válido”.
+
+Escenario 3: Modificación de las alergias de un cliente
+Dado que el usuario con rol Cliente tiene registradas las alergias “Maní” y “Lácteos”
+Cuando en el apartado “Alergias” agrega “Mariscos” y quita “Lácteos”
+Y hace clic en el botón “Guardar”
+Entonces el sistema debe guardar el cambio directamente en la base de datos, sin necesidad de revisión
+Y debe registrarlo en el historial de modificaciones
+Y desde ese momento el recomendador (RQF20) debe usar las alergias actualizadas.
+
+Escenario 4: Solicitud de cambio de nombre, apellidos, género o RUT de un funcionario
+Dado que el usuario es un funcionario y se encuentra en la página “Modificar datos”
+Cuando solicita cambiar sus apellidos e indica el motivo
+Entonces el sistema debe registrar la solicitud con estado “Pendiente” para que sea revisada por Recursos Humanos
+Y no debe modificar el dato hasta que la solicitud sea aprobada.
+
+Escenario 5: Solicitud de cambio de nombre, apellidos, género o RUT de un cliente
+Dado que el usuario es un cliente y se encuentra en la página “Modificar datos”
+Cuando solicita cambiar su RUT e indica el motivo
+Entonces el sistema debe registrar la solicitud con estado “Pendiente” para que sea revisada por el Administrador, ya que Recursos Humanos solo gestiona al personal
+Y no debe modificar el dato hasta que la solicitud sea aprobada
+Y debe avisar al cliente por correo cuando la solicitud sea aprobada o rechazada.
+
+Escenario 6: Dato con formato no válido
+Dado que el usuario se encuentra en la página “Modificar datos”
+Cuando ingresa un teléfono con letras o un correo sin “@”
+Y hace clic en el botón “Guardar”
+Entonces el sistema no debe guardar ningún cambio en la base de datos
+Y debe resaltar el campo en rojo y mostrar el mensaje “El formato del dato no es válido”.",,,,requisitos,,,
+RQF08,E6,Historia,[RQF08] Registrar alimentos,"Origen: documento Requisitos, RQF08.
+
+Como usuario de Cocina, quiero registrar los alimentos que llegan desde los proveedores con sus fechas y cantidades para llevar el control y la trazabilidad del stock del local.
+
+Criterios de aceptación:
+Escenario 1: Registro exitoso de un alimento
+Dado que el usuario con rol Cocina se encuentra en el formulario “Registrar alimento”
+Cuando ingresa el nombre “Harina”, la fecha de elaboración “01-10-2026”, la fecha de vencimiento “01-04-2027”, la cantidad inicial “25000” y la unidad “gramos”
+Y hace clic en el botón “Guardar”
+Entonces el sistema debe guardar el ingreso en la base de datos con un código único y con una cantidad disponible igual a la cantidad inicial
+Y debe mostrar el mensaje “Alimento registrado correctamente”.
+
+Escenario 2: Fecha de vencimiento anterior a la de elaboración
+Dado que el usuario se encuentra en el formulario “Registrar alimento”
+Cuando ingresa una fecha de vencimiento anterior a la fecha de elaboración
+Y hace clic en el botón “Guardar”
+Entonces el sistema no debe guardar el alimento
+Y debe mostrar el mensaje “La fecha de vencimiento debe ser posterior a la fecha de elaboración”.
+
+Escenario 3: Registro con algún campo en blanco
+Dado que el usuario se encuentra en el formulario “Registrar alimento”
+Y deja vacío algún campo (nombre, fechas, cantidad o unidad de medida)
+Y hace clic en el botón “Guardar”
+Entonces el sistema no debe realizar ninguna consulta a la base de datos
+Y debe resaltar los campos vacíos en rojo y mostrar el mensaje “Debe rellenar todos los campos”.",,,,requisitos,,,
+RQF-SC,E6,Historia,[sin código] Modificar alimentos,"Origen: documento Requisitos, sin código.
+
+Como usuario de Cocina, quiero modificar los datos de un alimento registrado para corregir errores y actualizar la cantidad disponible a medida que se usa.
+
+Criterios de aceptación:
+Escenario 1: Modificación exitosa de la cantidad disponible
+Dado que el usuario con rol Cocina abre el alimento “Harina” con una cantidad disponible de 25000 gramos
+Cuando cambia la cantidad disponible a “18000”
+Y hace clic en el botón “Guardar”
+Entonces el sistema debe actualizar el alimento en la base de datos
+Y debe registrar en la auditoría el valor anterior, el nuevo, el usuario y la fecha y hora del cambio (RQNF08)
+Y debe mostrar el mensaje “Alimento actualizado correctamente”.
+
+Escenario 2: Cantidad disponible no válida
+Dado que el usuario está modificando un alimento
+Cuando ingresa una cantidad disponible negativa
+O ingresa una cantidad disponible mayor a la cantidad inicial recibida
+Y hace clic en el botón “Guardar”
+Entonces el sistema no debe guardar el cambio
+Y debe mostrar el mensaje “La cantidad disponible no es válida”.
+
+Escenario 3: Modificación con algún campo en blanco
+Dado que el usuario está modificando un alimento
+Y deja vacío algún campo obligatorio
+Y hace clic en el botón “Guardar”
+Entonces el sistema no debe realizar ninguna consulta a la base de datos
+Y debe resaltar los campos vacíos en rojo y mostrar el mensaje “Debe rellenar todos los campos”.",,,,requisitos,,,
+RQF09,E6,Historia,[RQF09] Búsqueda de alimentos,"Origen: documento Requisitos, RQF09.
+
+Como usuario de Cocina, quiero buscar alimentos por nombre, fechas, código o cantidad disponible para revisar rápidamente el stock del local.
+
+Criterios de aceptación:
+Escenario 1: Búsqueda con resultados
+Dado que el usuario con rol Cocina se encuentra en la página “Stock de alimentos”
+Cuando escribe “Harina” en el buscador
+Y hace clic en el botón “Buscar”
+Entonces el sistema debe consultar la base de datos
+Y debe mostrar todos los alimentos que coinciden, con su código, fecha de elaboración, fecha de vencimiento y cantidad disponible.
+
+Escenario 2: Búsqueda sin resultados
+Dado que el usuario se encuentra en la página “Stock de alimentos”
+Cuando busca un alimento que no está registrado
+Entonces el sistema debe mostrar el mensaje “No se encontraron alimentos con los datos indicados”.
+
+Escenario 3: Usuario sin permiso para ver el stock
+Dado que el usuario tiene una sesión iniciada con el rol “Garzón”, “Cajero”, “Operador de food truck”, “Recursos Humanos” o “Cliente”
+Cuando intenta entrar a la página “Stock de alimentos”
+Entonces el sistema debe negar el acceso, ya que solo los roles “Cocina”, “Jefe de local” y “Administrador” pueden revisar el stock
+Y debe mostrar el mensaje “No tiene permiso para acceder a esta sección”.",,,,requisitos,,,
+RQF10,E6,Historia,[RQF10] Reporte de alimentos,"Origen: documento Requisitos, RQF10.
+
+Como usuario de Cocina, quiero generar un reporte con el porcentaje de uso de cada alimento al llegar su fecha de vencimiento para saber cuáles se consumen más y cuáles se pierden.
+
+Criterios de aceptación:
+Escenario 1: Generación exitosa del reporte
+Dado que el usuario con rol Cocina se encuentra en la página “Reportes de alimentos”
+Y existen alimentos que ya llegaron a su fecha de vencimiento
+Cuando hace clic en el botón “Generar reporte”
+Entonces el sistema debe calcular el porcentaje de uso de cada alimento comparando la cantidad inicial con la cantidad disponible
+Y debe mostrar los alimentos ordenados del más consumido al menos consumido.
+
+Escenario 2: Exportar el reporte en PDF
+Dado que el usuario generó un reporte de alimentos
+Cuando hace clic en el botón “Exportar PDF”
+Entonces el sistema debe descargar el reporte en un archivo PDF con la fecha de generación.
+
+Escenario 3: No hay alimentos vencidos
+Dado que el usuario se encuentra en la página “Reportes de alimentos”
+Y ningún alimento ha llegado a su fecha de vencimiento
+Cuando hace clic en el botón “Generar reporte”
+Entonces el sistema debe mostrar el mensaje “No hay alimentos vencidos para incluir en el reporte”.",,,,requisitos,,,
+RQF11,E4,Historia,[RQF11 · 4.4.2] Crear menú,"Origen: documento Requisitos, RQF11.
+
+Como Administrador, quiero agregar platos al menú con su nombre, descripción, categoría, precio e imagen para que puedan ofrecerse en los locales y en el sitio web.
+
+Criterios de aceptación:
+Escenario 1: Creación exitosa de un plato
+Dado que el Administrador se encuentra en el formulario “Nuevo plato”
+Cuando ingresa el nombre “Lomo a lo pobre”, la categoría “Fondo”, el precio “12900”, una descripción, una imagen y los locales donde se ofrecerá
+Y hace clic en el botón “Guardar”
+Entonces el sistema debe guardar el plato en la base de datos
+Y el plato debe aparecer en la toma de pedidos y en el menú del sitio web de los locales seleccionados.
+
+Escenario 2: Plato repetido
+Dado que el Administrador se encuentra en el formulario “Nuevo plato”
+Cuando ingresa el nombre de un plato que ya existe en la misma categoría
+Y hace clic en el botón “Guardar”
+Entonces el sistema no debe guardar el plato
+Y debe mostrar el mensaje “Ya existe un plato con ese nombre en esta categoría”.
+
+Escenario 3: Precio no válido o campos en blanco
+Dado que el Administrador se encuentra en el formulario “Nuevo plato”
+Cuando deja vacío el nombre, la categoría o el precio
+O ingresa un precio igual a cero o negativo
+Y hace clic en el botón “Guardar”
+Entonces el sistema no debe guardar el plato
+Y debe resaltar en rojo los campos con error.",3,sprint-2,,requisitos,Hito 1,BA Sprint 2,Bastián Salvo
+RQF12,E4,Historia,[RQF12 · 4.4.2] Actualizar menú,"Origen: documento Requisitos, RQF12.
+
+Como Administrador, quiero modificar los datos de un plato, como su nombre, su precio o su descripción, para mantener el menú al día.
+
+Criterios de aceptación:
+Escenario 1: Actualización exitosa del precio
+Dado que el Administrador abre el plato “Lomo a lo pobre” con precio $12.900
+Cuando cambia el precio a “13500”
+Y hace clic en el botón “Guardar”
+Entonces el sistema debe actualizar el plato en la base de datos
+Y los pedidos que ya estaban registrados deben mantener el precio con que fueron tomados
+Y debe mostrar el mensaje “El plato ha sido actualizado”.
+
+Escenario 2: Actualización exitosa del nombre
+Dado que el Administrador abre el plato “Lomo a lo pobre”
+Cuando cambia el nombre a “Lomo a lo pobre de la casa”
+Y hace clic en el botón “Guardar”
+Entonces el sistema debe verificar en la base de datos que no exista otro plato con ese nombre en la misma categoría
+Y debe guardar el nuevo nombre, que se mostrará en la toma de pedidos y en el sitio web
+Y los pedidos anteriores deben seguir asociados al mismo plato.
+
+Escenario 3: Usuario sin permiso
+Dado que el usuario tiene una sesión iniciada con el rol “Garzón”
+Cuando abre un plato del menú
+Entonces el sistema no debe mostrar la opción de editarlo.
+
+Escenario 4: Datos no válidos
+Dado que el Administrador está modificando un plato
+Cuando borra el nombre, ingresa un nombre que ya usa otro plato de la misma categoría o ingresa un precio negativo
+Y hace clic en el botón “Guardar”
+Entonces el sistema no debe guardar los cambios
+Y debe resaltar en rojo los campos con error.",2,sprint-2,,requisitos,Hito 1,BA Sprint 2,Bastián Salvo
+RQF13,E4,Historia,[RQF13 · 4.4.4] Deshabilitar menú,"Origen: documento Requisitos, RQF13.
+
+Como Administrador o Jefe de local, quiero deshabilitar un plato cuando se agota o deja de ofrecerse para que no se pueda pedir, sin perder su historial de ventas.
+
+Criterios de aceptación:
+Escenario 1: Deshabilitar un plato
+Dado que el usuario se encuentra en la página del menú
+Cuando hace clic en “Deshabilitar” en el plato “Pastel de choclo”
+Entonces el sistema debe marcar el plato como no disponible en la base de datos, sin eliminarlo
+Y el plato ya no debe aparecer en la toma de pedidos ni en el sitio web.
+
+Escenario 2: Volver a habilitar un plato
+Dado que el plato “Pastel de choclo” está deshabilitado
+Cuando el usuario hace clic en “Habilitar”
+Entonces el sistema debe marcarlo como disponible
+Y el plato debe volver a aparecer en la toma de pedidos y en el sitio web.
+
+Escenario 3: Plato con pedidos en curso
+Dado que el plato tiene pedidos que todavía no se entregan
+Cuando el usuario lo deshabilita
+Entonces el sistema debe avisar “Este plato tiene pedidos en curso, que se mantendrán”
+Y los pedidos ya registrados deben seguir su curso normal.",3,sprint-2,,requisitos,Hito 1,BA Sprint 2,Sebastián Prieto
+RQF14,E6,Historia,[RQF14] Registrar pedido,"Origen: documento Requisitos, RQF14.
+
+Como garzón quiero registrar el pedido con los platos, las cantidades y las observaciones del cliente para que se prepare sin errores.
+
+Criterios de aceptación:
+Escenario 1: Registro exitoso de un pedido en mesa
+Dado que el garzón se encuentra en la pantalla “Nuevo pedido”
+Y la mesa 4 está libre
+Cuando selecciona la mesa 4, agrega 2 “Lomo a lo pobre” con la observación “sin cebolla” y 1 “Jugo natural”
+Y hace clic en el botón “Crear pedido”
+Entonces el sistema debe guardar el pedido en la base de datos con estado “Pendiente” y con el precio vigente de cada plato
+Y debe marcar la mesa 4 como “Ocupada”
+Y el pedido debe aparecer en la pantalla de cocina.
+
+Escenario 2: Pedido registrado por el cocinero en un food truck
+Dado que el usuario con rol “Cocina” trabaja en un food truck
+Cuando el cliente le hace su pedido y el cocinero crea un pedido nuevo
+Entonces el sistema no debe ofrecer mesas y debe registrar el pedido como “Para llevar”
+Y el pedido debe quedar directamente en la lista de pedidos por preparar de su pantalla de cocina.
+
+Escenario 3: Pedido sin platos
+Dado que el usuario se encuentra en la pantalla “Nuevo pedido”
+Y no agregó ningún plato
+Cuando hace clic en el botón “Crear pedido”
+Entonces el sistema no debe realizar ninguna consulta a la base de datos
+Y debe mostrar el mensaje “Debe agregar al menos un plato”.
+
+Escenario 4: Plato que se agota mientras se arma el pedido
+Dado que el usuario agregó un plato al pedido
+Y ese plato es deshabilitado antes de confirmar
+Cuando hace clic en el botón “Crear pedido”
+Entonces el sistema debe quitar el plato del pedido
+Y debe mostrar el mensaje “El plato (nombre) ya no está disponible”.",,,,requisitos,,,
+RQF15,E6,Historia,[RQF15] Seguimiento del estado del pedido,"Origen: documento Requisitos, RQF15.
+
+Como garzón, quiero ver y actualizar el estado de cada pedido (Pendiente, En preparación, Listo, Entregado y Pagado) para saber en qué etapa está y atender a tiempo a los clientes.
+
+Criterios de aceptación:
+Escenario 1: Cocina comienza a preparar un pedido
+Dado que el usuario con rol Cocina ve el pedido N° 25 en estado “Pendiente”
+Cuando hace clic en “Comenzar”
+Entonces el sistema debe cambiar el estado a “En preparación” en la base de datos
+Y debe registrar la fecha, la hora y el usuario que hizo el cambio.
+
+Escenario 2: Entrega del pedido
+Dado que el pedido N° 25 está en estado “Listo”
+Cuando el garzón lo lleva a la mesa y hace clic en “Entregar”
+Entonces el sistema debe cambiar el estado a “Entregado”
+Y el pedido debe quedar disponible para ser cobrado.
+
+Escenario 3: Cambio de estado no permitido
+Dado que un pedido está en estado “Entregado”
+Cuando un usuario intenta devolverlo a “En preparación”
+Entonces el sistema no debe cambiar el estado
+Y debe mostrar el mensaje “Este cambio de estado no está permitido”.",,,,requisitos,,,
+RQF16,E6,Historia,[RQF16] Cancelar pedido,"Origen: documento Requisitos, RQF16.
+
+Como garzón, quiero cancelar un pedido cuando el cliente se arrepiente para que cocina no lo prepare y la mesa quede libre.
+
+Criterios de aceptación:
+Escenario 1: Cancelación de un pedido pendiente
+Dado que el pedido N° 30 está en estado “Pendiente”
+Cuando el garzón hace clic en “Cancelar” e ingresa el motivo “El cliente se retiró”
+Entonces el sistema debe cambiar el estado a “Cancelado” y guardar el motivo en la base de datos
+Y el pedido debe desaparecer de la pantalla de cocina
+Y la mesa debe quedar “Libre” si no tiene otros pedidos abiertos.
+
+Escenario 2: Cancelación de un pedido en preparación
+Dado que el pedido está en estado “En preparación”
+Cuando el garzón intenta cancelarlo
+Entonces el sistema debe pedir la autorización del Jefe de local
+Y solo debe cancelarlo cuando el Jefe de local la apruebe.
+
+Escenario 3: Pedido ya entregado o pagado
+Dado que el pedido está en estado “Entregado” o “Pagado”
+Cuando un usuario intenta cancelarlo
+Entonces el sistema no debe permitir la cancelación
+Y debe mostrar el mensaje “No se puede cancelar un pedido entregado o pagado”.",,,,requisitos,,,
+RQF17,E6,Historia,[RQF17] Crear mesa,"Origen: documento Requisitos, RQF17.
+
+Como Jefe de local, quiero registrar las mesas del local con su número, capacidad y ubicación para poder asignarles pedidos y reservas.
+
+Criterios de aceptación:
+Escenario 1: Creación exitosa de una mesa
+Dado que el Jefe de local se encuentra en la página “Mesas”
+Cuando hace clic en “Nueva mesa” e ingresa el número “9”, la capacidad “4” y la ubicación “Terraza”
+Y hace clic en el botón “Guardar”
+Entonces el sistema debe guardar la mesa en la base de datos con estado “Libre”
+Y la mesa debe aparecer en la vista de mesas del local.
+
+Escenario 2: Número de mesa repetido
+Dado que en el local ya existe la mesa 9
+Cuando el Jefe de local intenta crear otra mesa con el número 9
+Entonces el sistema no debe guardarla
+Y debe mostrar el mensaje “Ya existe una mesa con ese número”.
+
+Escenario 3: Capacidad no válida o campos en blanco
+Dado que el Jefe de local se encuentra en el formulario “Nueva mesa”
+Cuando deja vacío el número o la capacidad
+O ingresa una capacidad menor a 1 o mayor a 20 personas
+Entonces el sistema no debe guardar la mesa
+Y debe resaltar en rojo los campos con error.",,,,requisitos,,,
+RQF18,E6,Historia,[RQF18] Reserva de mesa,"Origen: documento Requisitos, RQF18.
+
+Como cliente, quiero reservar una mesa eligiendo el local, la fecha, la hora y la cantidad de personas, viendo solo los horarios que tienen mesas disponibles, para asegurar un lugar cuando vaya al restaurante.
+
+Criterios de aceptación:
+Escenario 1: Fechas y horarios que se pueden reservar
+Dado que el cliente tiene una sesión iniciada y se encuentra en la página “Reservar mesa”
+Cuando elige un local y abre el calendario
+Entonces el sistema debe mostrar solo las fechas desde hoy hasta 30 días más adelante
+Y solo los horarios que están dentro del horario de atención semanal que configuró el Jefe de local, en bloques de 30 minutos y con al menos 2 horas de anticipación
+Y debe mostrar deshabilitados los horarios en que no queda ninguna mesa con capacidad suficiente.
+
+Escenario 2: Reserva exitosa
+Dado que el cliente se encuentra en la página “Reservar mesa”
+Cuando elige el local “Bon Appetit Centro”, la fecha “20-10-2026”, la hora “20:30” y “4” personas
+Y hace clic en el botón “Reservar”
+Entonces el sistema debe buscar en la base de datos una mesa habilitada del local (RQF17) con capacidad suficiente y sin otra reserva que se cruce con ese horario, considerando que cada reserva ocupa la mesa por 2 horas
+Y debe registrar la reserva, enviar un correo de confirmación y mostrar el mensaje “Su reserva ha sido registrada para el 20-10-2026 a las 20:30”.
+
+Escenario 3: Sin mesas disponibles
+Dado que el cliente se encuentra en la página “Reservar mesa”
+Y no hay mesas libres para la fecha, la hora y la cantidad de personas indicadas
+Cuando hace clic en el botón “Reservar”
+Entonces el sistema no debe registrar la reserva
+Y debe mostrar los horarios más cercanos que sí tienen disponibilidad.
+
+Escenario 4: Fecha u hora no válida
+Dado que el cliente se encuentra en la página “Reservar mesa”
+Cuando intenta reservar una fecha u hora que ya pasó, con menos de 2 horas de anticipación o con más de 30 días de anticipación
+O elige un horario fuera del horario de atención del local
+Entonces el sistema no debe registrar la reserva
+Y debe mostrar el mensaje “Seleccione una fecha y hora válidas”.
+
+Escenario 5: Día bloqueado por el Jefe de local
+Dado que el Jefe de local marca el día “25-12-2026” como día sin reservas (por ejemplo, por un feriado o un evento privado)
+Entonces el sistema no debe mostrar ese día en el calendario de reservas
+Y si ya existían reservas para ese día, debe avisar al Jefe de local para que se contacte con esos clientes.",,,,requisitos,,,
+RQF19,E6,Historia,[RQF19] Deshabilitar mesa,"Origen: documento Requisitos, RQF19.
+
+Como Jefe de local, quiero deshabilitar una mesa que no se va a usar (por ejemplo, porque está en reparación) para que no se le asignen pedidos ni reservas.
+
+Criterios de aceptación:
+Escenario 1: Deshabilitar una mesa libre
+Dado que la mesa 7 está en estado “Libre”
+Cuando el Jefe de local hace clic en “Deshabilitar”
+Entonces el sistema debe marcar la mesa como deshabilitada en la base de datos, sin eliminarla
+Y la mesa no debe aparecer al crear pedidos ni reservas.
+
+Escenario 2: Mesa con pedidos abiertos
+Dado que la mesa 7 tiene pedidos sin pagar
+Cuando el Jefe de local intenta deshabilitarla
+Entonces el sistema no debe deshabilitarla
+Y debe mostrar el mensaje “La mesa tiene pedidos abiertos”.
+
+Escenario 3: Mesa con reservas futuras
+Dado que la mesa 7 tiene reservas para los próximos días
+Cuando el Jefe de local intenta deshabilitarla
+Entonces el sistema debe avisar cuántas reservas tiene y pedir confirmación
+Y si el Jefe de local confirma, debe reasignar las reservas a otra mesa disponible o avisar por correo a los clientes que no se pudo reasignar.",,,,requisitos,,,
+RQF20,E4,Historia,[RQF20 · 4.3.2] Recomendación de platos,"Origen: documento Requisitos, RQF20.
+
+Como cliente, quiero recibir recomendaciones de platos según mis preferencias, restricciones y alérgenos para elegir rápido algo que pueda y quiera comer.
+
+Criterios de aceptación:
+Escenario 1: Recomendación exitosa
+Dado que el cliente se encuentra en la página “Recomendador”
+Cuando marca “Vegetariano”, elige “Sin picante” e ingresa un presupuesto de “10000”
+Y hace clic en el botón “Recomendar”
+Entonces el módulo de IA debe consultar los platos disponibles en la base de datos y descartar los que no cumplen las condiciones
+Y debe mostrar hasta 6 platos ordenados por puntaje, cada uno con el motivo de la recomendación.
+
+Escenario 2: Cliente con un alérgeno
+Dado que el cliente indicó que es alérgico al maní
+Cuando hace clic en el botón “Recomendar”
+Entonces el sistema no debe recomendar ningún plato que contenga maní según la matriz de alérgenos (RQF25).
+
+Escenario 3: Sin platos que cumplan las condiciones
+Dado que el cliente marcó condiciones que ningún plato disponible cumple
+Cuando hace clic en el botón “Recomendar”
+Entonces el sistema debe mostrar el mensaje “No hay platos que cumplan con lo indicado”
+Y debe sugerir quitar alguna de las condiciones.",8,sprint-4,alergenos,requisitos,Hito 2,BA Sprint 4,Bastián Salvo
+RQF21,E6,Historia,[RQF21] Reporte de ventas,"Origen: documento Requisitos, RQF21.
+
+Como Administrador, quiero generar reportes de ventas por rango de fechas y por local para analizar cuánto se vende y cuáles son los platos más vendidos.
+
+Criterios de aceptación:
+Escenario 1: Generación exitosa del reporte
+Dado que el Administrador se encuentra en la página “Reporte de ventas”
+Cuando elige el rango “01-09-2026” a “30-09-2026” y el local “Bon Appetit Centro”
+Y hace clic en el botón “Generar”
+Entonces el sistema debe consultar en la base de datos los pedidos pagados de ese periodo
+Y debe mostrar el total vendido, la cantidad de pedidos, el ticket promedio y los platos más vendidos
+Y debe permitir exportar el reporte en PDF (RQNF09).
+
+Escenario 2: Periodo sin ventas
+Dado que el Administrador elige un rango de fechas sin pedidos pagados
+Cuando hace clic en el botón “Generar”
+Entonces el sistema debe mostrar el mensaje “No hay ventas registradas en el periodo seleccionado”.
+
+Escenario 3: Jefe de local
+Dado que el usuario tiene el rol “Jefe de local”
+Cuando entra a la página “Reporte de ventas”
+Entonces el sistema solo debe permitirle elegir los locales que administra.",,,,requisitos,,,
+RQF22,E2,Historia,[RQF22 · 2.4.2] Consentimiento y derecho sobre datos personales,"Origen: documento Requisitos, RQF22.
+
+Como cliente, quiero decidir para qué se usan mis datos personales y poder pedir verlos, corregirlos o eliminarlos, para que se respeten mis derechos según la Ley 21.719.
+
+Criterios de aceptación:
+Escenario 1: Consentimiento al crear la cuenta
+Dado que una persona está creando su cuenta de cliente
+Cuando acepta la política de privacidad, acepta el uso de su historial para recomendaciones y rechaza el envío de promociones
+Y hace clic en el botón “Crear cuenta”
+Entonces el sistema debe guardar cada decisión por separado en la base de datos, con la fecha, la hora y la versión de la política.
+
+Escenario 2: Retirar un consentimiento
+Dado que el cliente aceptó el uso de su historial para recomendaciones
+Cuando entra a “Mi perfil” y desactiva esa opción
+Entonces el sistema debe guardar el cambio con la fecha y la hora
+Y el módulo de IA debe dejar de usar su historial en las recomendaciones (RQF20).
+
+Escenario 3: Solicitud de eliminación de datos
+Dado que el cliente se encuentra en “Mi perfil”
+Cuando solicita la eliminación de sus datos personales
+Entonces el sistema debe registrar la solicitud con un número de seguimiento y avisar al Administrador
+Y al aprobarse, debe desactivar la cuenta y anonimizar sus datos, conservando solo los que exige la ley (por ejemplo, las boletas).",5,sprint-5,privacidad,requisitos,Hito 2,BA Sprint 5,Sebastián Prieto
+RQF23,E4,Historia,[RQF23 · 4.3.6] Valoración de platos,"Origen: documento Requisitos, RQF23.
+
+Como cliente, quiero calificar los platos que pedí con una nota y un comentario para dar mi opinión y recibir mejores recomendaciones.
+
+Criterios de aceptación:
+Escenario 1: Valoración exitosa
+Dado que el cliente tiene un pedido pagado que incluye el plato “Pastel de choclo”
+Cuando le asigna 5 estrellas y escribe el comentario “Muy rico”
+Y hace clic en el botón “Enviar valoración”
+Entonces el sistema debe guardar la valoración en la base de datos y recalcular el promedio del plato
+Y debe mostrar el mensaje “Gracias por tu valoración”.
+
+Escenario 2: Plato que el cliente no pidió
+Dado que el cliente no tiene pedidos pagados con un plato
+Cuando intenta valorarlo
+Entonces el sistema no debe permitir la valoración
+Y debe mostrar el mensaje “Solo puedes valorar platos que hayas pedido”.
+
+Escenario 3: Comentario demasiado largo o sin nota
+Dado que el cliente está valorando un plato
+Cuando escribe un comentario de más de 300 caracteres
+O no elige ninguna nota
+Entonces el sistema no debe guardar la valoración
+Y debe resaltar en rojo el campo con error.",3,sprint-7,,requisitos,Hito 3,BA Sprint 7,Sebastián Prieto
+RQF24,E6,Historia,[RQF24] Reporte de valoraciones,"Origen: documento Requisitos, RQF24.
+
+Como Administrador, quiero generar un reporte de las valoraciones de los platos para saber cuáles gustan más y cuáles hay que mejorar.
+
+Criterios de aceptación:
+Escenario 1: Generación exitosa del reporte
+Dado que el Administrador se encuentra en la página “Reporte de valoraciones”
+Cuando elige un rango de fechas y hace clic en el botón “Generar”
+Entonces el sistema debe consultar las valoraciones del periodo en la base de datos
+Y debe mostrar, por cada plato, la nota promedio y la cantidad de valoraciones, ordenados de mayor a menor
+Y debe permitir exportar el reporte en PDF (RQNF09).
+
+Escenario 2: Platos con nota baja
+Dado que el reporte incluye platos con nota promedio menor a 2,5
+Entonces el sistema debe destacar esos platos en color rojo.
+
+Escenario 3: Periodo sin valoraciones
+Dado que no hay valoraciones en el rango de fechas elegido
+Cuando el Administrador hace clic en el botón “Generar”
+Entonces el sistema debe mostrar el mensaje “No hay valoraciones en el periodo seleccionado”.",,,,requisitos,,,
+RQF25,E4,Historia,[RQF25 · 4.4.3] Registrar matriz de alérgenos,"Origen: documento Requisitos, RQF25.
+
+Como Administrador, quiero registrar qué alérgenos contiene cada plato para informar a los clientes y para que el recomendador no les sugiera platos que puedan afectarlos.
+
+Criterios de aceptación:
+Escenario 1: Registro exitoso de alérgenos
+Dado que el Administrador abre la matriz de alérgenos del plato “Empanadas de queso”
+Cuando marca los alérgenos “Gluten” y “Lácteos”
+Y hace clic en el botón “Guardar”
+Entonces el sistema debe guardar la matriz del plato en la base de datos
+Y el menú del sitio web debe mostrar esos alérgenos junto al plato.
+
+Escenario 2: Plato sin alérgenos
+Dado que el Administrador registra la matriz de un plato que no tiene alérgenos
+Cuando no marca ningún alérgeno
+Entonces el sistema debe pedirle que marque la opción “Sin alérgenos declarados”
+Y no debe guardar la matriz hasta que lo confirme.
+
+Escenario 3: Plato que ya tiene matriz
+Dado que el plato ya tiene una matriz de alérgenos registrada
+Cuando el Administrador intenta registrar una nueva
+Entonces el sistema debe llevarlo a la opción “Actualizar matriz de alérgenos” (RQF26).",5,sprint-2,alergenos,requisitos,Hito 1,BA Sprint 2,Bastián Salvo
+RQF26,E4,Historia,[RQF26 · 4.4.3] Actualizar matriz de alérgenos,"Origen: documento Requisitos, RQF26.
+
+Como Administrador, quiero actualizar los alérgenos de un plato cuando cambia su receta para que la información que reciben los clientes siempre sea correcta.
+
+Criterios de aceptación:
+Escenario 1: Agregar un alérgeno
+Dado que el plato “Ensalada chilena” no tiene alérgenos registrados
+Cuando el Administrador le agrega el alérgeno “Maní” y hace clic en “Guardar”
+Entonces el sistema debe actualizar la matriz en la base de datos y registrar el cambio con el usuario, la fecha y la hora
+Y el recomendador debe dejar de sugerir ese plato a los clientes alérgicos al maní desde ese momento.
+
+Escenario 2: Quitar un alérgeno
+Dado que el plato tiene registrado el alérgeno “Gluten”
+Cuando el Administrador lo quita
+Entonces el sistema debe pedir una confirmación con el mensaje “¿Confirma que el plato ya no contiene gluten?”
+Y solo debe guardar el cambio si el Administrador confirma.
+
+Escenario 3: Usuario sin permiso
+Dado que el usuario tiene una sesión iniciada con el rol “Garzón” o “Cocina”
+Cuando abre la matriz de alérgenos de un plato
+Entonces el sistema solo debe permitirle verla, sin opción de modificarla.",3,sprint-2,alergenos,requisitos,Hito 1,BA Sprint 2,Bastián Salvo
+RQF27,E4,Historia,[RQF27] Historial de recomendaciones,"Origen: documento Requisitos, RQF27.
+
+Como cliente, quiero ver las recomendaciones que el sistema me hizo antes para volver a encontrar los platos que me interesaron.
+
+Criterios de aceptación:
+Escenario 1: Visualización del historial
+Dado que el cliente tiene una sesión iniciada y ha usado el recomendador
+Cuando entra a “Mis recomendaciones”
+Entonces el sistema debe consultar la base de datos
+Y debe mostrar cada recomendación con su fecha, las preferencias que indicó y los platos sugeridos, marcando los que terminó pidiendo.
+
+Escenario 2: Cliente sin recomendaciones
+Dado que el cliente nunca ha usado el recomendador
+Cuando entra a “Mis recomendaciones”
+Entonces el sistema debe mostrar el mensaje “Aún no tienes recomendaciones”.
+
+Escenario 3: Cliente que retiró su consentimiento
+Dado que el cliente retiró el consentimiento para el uso de su historial (RQF22)
+Cuando vuelve a usar el recomendador
+Entonces el sistema no debe guardar las nuevas recomendaciones en su historial
+Y debe permitirle borrar el historial que ya existe.
+Requerimientos no funcionales",,,,requisitos,,,
+RQNF01,E2,Historia,[RQNF01 · 2.4.1] Seguridad de datos,"Origen: documento Requisitos, RQNF01.
+
+Como Administrador de Bon Appetit, quiero que la información sensible esté cifrada y que los roles administrativos usen autenticación de doble factor para proteger los datos de clientes y funcionarios.
+
+Criterios de aceptación:
+Escenario 1: Datos sensibles cifrados en la base de datos
+Dado que se registra un nuevo usuario
+Cuando el sistema guarda sus datos
+Entonces la contraseña debe quedar guardada solo como hash, y el RUT o DNI cifrado con AES-256
+Y al revisar la base de datos directamente, esos datos no deben verse en texto plano.
+
+Escenario 2: Comunicación cifrada
+Dado que un dispositivo se conecta al sistema
+Cuando envía o recibe información
+Entonces la conexión debe usar TLS 1.3
+Y si se intenta entrar por HTTP sin cifrar, el sistema debe redirigir a HTTPS.
+
+Escenario 3: Doble factor para roles administrativos
+Dado que un usuario con rol Administrador ingresa su RUT y su contraseña correctos
+Cuando hace clic en el botón “Iniciar sesión”
+Entonces el sistema debe pedirle un código de verificación adicional
+Y no debe dar acceso hasta que ingrese el código correcto.",5,sprint-5,privacidad,requisitos,Hito 2,BA Sprint 5,Bastián Salvo
+RQNF02,E2,Historia,[RQNF02] Escalabilidad,"Origen: documento Requisitos, RQNF02.
+
+Como Administrador de Bon Appetit, quiero que el sistema siga respondiendo rápido aunque crezca la cantidad de locales, usuarios y pedidos para que la atención no se vuelva lenta.
+
+Criterios de aceptación:
+Escenario 1: Tiempo de respuesta con muchos usuarios
+Dado que se realiza una prueba de carga con 1.000 usuarios conectados al mismo tiempo
+Cuando simulan operaciones típicas (toma de pedidos, cambios de estado y cobros)
+Entonces el 95% de las peticiones debe responder en menos de 2 segundos.
+
+Escenario 2: Crecimiento del sistema
+Dado que la cantidad de usuarios y transacciones aumenta en un 150%
+Cuando se repite la prueba de carga
+Entonces el rendimiento no debe empeorar más de un 5% respecto de la prueba anterior.",,no-funcional,,requisitos,,,
+RQNF04,E4,Historia,[RQNF04] Compatibilidad móvil,"Origen: documento Requisitos, RQNF04.
+
+Como cliente o funcionario, quiero usar la plataforma desde un celular o una tablet para poder hacer pedidos, reservas y consultas desde cualquier lugar.
+
+Criterios de aceptación:
+Escenario 1: Uso en celulares Android e iOS
+Dado que el usuario abre la plataforma desde un celular Android o iOS
+Cuando navega por las páginas
+Entonces el contenido debe adaptarse al tamaño de la pantalla, sin necesidad de hacer zoom ni desplazarse hacia los lados.
+
+Escenario 2: Tiempo de carga en 4G
+Dado que el usuario está conectado a una red 4G
+Cuando abre una página principal (menú, reservas o pedidos)
+Entonces la página debe cargar en 3 segundos o menos.
+
+Escenario 3: Funciones críticas en pantalla táctil
+Dado que el usuario usa un dispositivo táctil
+Cuando realiza un pedido, una reserva, usa el recomendador o revisa sus notificaciones
+Entonces todas esas funciones deben poder completarse solo con toques en la pantalla.",,no-funcional,,requisitos,,,
+RQNF05,E2,Historia,[RQNF05] Mantenibilidad,"Origen: documento Requisitos, RQNF05.
+
+Como Administrador de Bon Appetit, quiero que las actualizaciones del sistema se hagan fuera del horario de atención y sin detener todo el sistema para que los locales puedan seguir funcionando.
+
+Criterios de aceptación:
+Escenario 1: Actualización programada
+Dado que se debe instalar una actualización del sistema
+Cuando se programa
+Entonces debe realizarse fuera del horario de atención de los locales (por ejemplo, de madrugada)
+Y la interrupción no debe superar las 3 horas.
+
+Escenario 2: Actualización de un solo módulo
+Dado que se corrige un error en el módulo de reportes
+Cuando se actualiza ese módulo
+Entonces el resto del sistema (pedidos, mesas y pagos) debe seguir funcionando sin interrupción.
+
+Escenario 3: Despliegue automatizado
+Dado que se sube una nueva versión del sistema
+Cuando se ejecuta el proceso de CI/CD
+Entonces deben correr las pruebas automáticas
+Y si alguna prueba falla, la nueva versión no debe publicarse.",,no-funcional,,requisitos,,,
+RQNF06,E2,Historia,[RQNF06] Disponibilidad,"Origen: documento Requisitos, RQNF06.
+
+Como Jefe de local, quiero que el sistema esté disponible durante todo el horario de atención para no tener que tomar pedidos ni cobrar a mano.
+
+Criterios de aceptación:
+Escenario 1: Disponibilidad mensual
+Dado que el sistema es monitoreado durante un mes
+Cuando se calcula el tiempo en que estuvo funcionando dentro del horario de atención de los locales, todos los días de la semana
+Entonces la disponibilidad debe ser de al menos un 99,5%.
+
+Escenario 2: Falla de un servidor
+Dado que uno de los servidores deja de funcionar
+Cuando los locales siguen enviando pedidos
+Entonces el sistema debe pasar automáticamente las peticiones a otro servidor (failover), sin que se pierdan los pedidos.
+
+Escenario 3: Detección de incidencias
+Dado que el monitoreo detecta tiempos de respuesta altos o errores
+Entonces el sistema debe enviar una alerta al equipo técnico antes de que el problema afecte a los usuarios.",,no-funcional,,requisitos,,,
+RQNF07,E4,Historia,[RQNF07 · 4.4.1] Control de acceso por roles,"Origen: documento Requisitos, RQNF07.
+
+Como Administrador de Bon Appetit, quiero que cada rol solo pueda entrar a las funciones que le corresponden para proteger la información y evitar errores.
+
+Criterios de aceptación:
+Escenario 1: Acceso permitido
+Dado que el usuario tiene el rol “Garzón”
+Cuando entra a la toma de pedidos
+Entonces el sistema debe permitirle el acceso.
+
+Escenario 2: Acceso no autorizado de un funcionario
+Dado que el usuario tiene el rol “Garzón”
+Cuando intenta entrar al reporte de ventas, incluso escribiendo la dirección de la página
+Entonces el sistema debe rechazar el acceso con un error 403
+Y debe mostrar el mensaje “No tiene permiso para acceder a esta sección”.
+
+Escenario 3: Acceso no autorizado de un cliente
+Dado que el usuario tiene el rol “Cliente”
+Cuando intenta entrar a la pantalla de cocina o a la gestión de mesas
+Entonces el sistema debe rechazar el acceso con un error 403.",2,sprint-2,no-funcional,requisitos,Hito 1,BA Sprint 2,Bastián Salvo
+RQNF08,E2,Historia,[RQNF08] Auditoría y trazabilidad,"Origen: documento Requisitos, RQNF08.
+
+Como Administrador de Bon Appetit, quiero que quede registrado quién hizo cada acción importante y cuándo para poder revisar lo que pasó si hay un problema.
+
+Criterios de aceptación:
+Escenario 1: Registro de una acción auditable
+Dado que un usuario modifica los datos de un usuario (RQF06), cambia el stock de un alimento o cambia el estado de un pedido
+Cuando el sistema guarda el cambio
+Entonces también debe guardar un registro con el usuario, la acción, la fecha y la hora.
+
+Escenario 2: Registros protegidos
+Dado que un usuario que no es Administrador abre la auditoría
+Cuando intenta editar o borrar un registro
+Entonces el sistema no debe permitirlo.
+
+Escenario 3: Tiempo de conservación
+Dado que un registro de auditoría tiene menos de 12 meses
+Entonces el sistema no debe eliminarlo.",,no-funcional,,requisitos,,,
+RQNF09,E6,Historia,[RQNF09] Generación de reportes,"Origen: documento Requisitos, RQNF09.
+
+Como Administrador o usuario de Cocina, quiero que los reportes se generen rápido y se puedan exportar en PDF para poder revisarlos y compartirlos.
+
+Criterios de aceptación:
+Escenario 1: Tiempo de generación
+Dado que el usuario genera un reporte de alimentos (RQF10), de ventas (RQF21) o de valoraciones (RQF24) con 12 meses de datos
+Cuando hace clic en el botón “Generar”
+Entonces el reporte debe mostrarse en 10 segundos o menos.
+
+Escenario 2: Exportación en PDF
+Dado que el usuario generó un reporte
+Cuando hace clic en el botón “Exportar PDF”
+Entonces el sistema debe descargar un archivo PDF con la misma información que se ve en pantalla.",,no-funcional,,requisitos,,,

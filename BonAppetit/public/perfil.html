@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bon Appetit - Mi perfil</title>
+  <link rel="icon" href="img/icono.png">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <div class="principal">
+    <header class="barra"><div><h1>Mi perfil</h1><p class="suave" id="datos-usuario">&nbsp;</p></div></header>
+    <main>
+      <form class="panel" id="form-perfil" novalidate style="max-width:560px">
+        <h2>Alergias y preferencias</h2>
+        <p class="suave" style="margin-bottom:14px">El recomendador nunca te sugerirá platos con tus alérgenos.</p>
+        <div id="campos-perfil"></div>
+        <p class="error-login" id="error-perfil" role="alert" hidden></p>
+        <button class="boton primario" type="submit">Guardar</button>
+      </form>
+    </main>
+  </div>
+  <script src="js/validacion.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/campos-perfil.js"></script>
+  <script src="js/perfil.js"></script>
+</body>
+</html>

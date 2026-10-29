@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bon Appetit - Ingresar</title>
+  <link rel="icon" href="img/icono.png">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="pagina-login">
+  <form class="panel caja-login" id="form-login" novalidate>
+    <img src="img/logo.png" alt="Bon Appetit - Platos que hacen feliz">
+    <h2>Iniciar sesión</h2>
+    <label class="campo">RUT
+      <input type="text" name="usuario" autocomplete="username" autofocus>
+    </label>
+    <label class="campo">Contraseña
+      <input type="password" name="clave" autocomplete="current-password">
+    </label>
+    <p class="error-login" id="error-login" role="alert" hidden></p>
+    <button class="boton primario ancho" type="submit">Iniciar sesión</button>
+    <p class="suave" style="margin-top:14px">¿No tienes cuenta? <a href="registro.html">Créala aquí</a></p>
+  </form>
+  <script src="js/validacion.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
