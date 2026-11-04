@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bon Appetit · Administración de personal</title>
+<style>
+:root{--or:#F5921E;--or-t:#FFF1DE;--or-d:#8A4B00;--ink:#241F19;--mut:#6F675C;--bg:#FBFAF7;--card:#fff;--line:#E8E3D9;--ok:#2F7D4F;--ok-t:#E5F3EA;--err:#C0392B;--err-t:#FCEAE7}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 Montserrat,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg);display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+aside{background:var(--card);border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:24px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:12px;padding:0 8px}
+.brand b{display:block;font-size:18px;line-height:1.1}
+.brand span{font-size:12px;color:var(--mut)}
+nav{display:flex;flex-direction:column;gap:4px}
+nav button{display:flex;justify-content:space-between;align-items:center;background:none;border:0;border-left:4px solid transparent;border-radius:0 8px 8px 0;padding:10px 12px;text-align:left;cursor:pointer;font-weight:500}
+nav button:hover{background:var(--bg)}
+nav button[aria-current=page]{background:var(--or-t);border-left-color:var(--or);font-weight:700}
+.badge{background:var(--or);color:var(--ink);border-radius:99px;font-size:12px;font-weight:700;padding:1px 8px}
+.me{margin-top:auto;font-size:13px;color:var(--mut);display:grid;gap:6px}
+.me select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+main{padding:32px clamp(16px,4vw,48px);min-width:0}
+header.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+h1{margin:0;font-size:28px;line-height:1.1;letter-spacing:-.02em}
+header.top p{margin:6px 0 0;color:var(--mut)}
+.btn{background:var(--or);color:var(--ink);border:0;border-radius:10px;padding:11px 18px;font-weight:700;cursor:pointer}
+.btn:hover{background:#e5830f}
+.btn.ghost{background:none;border:1px solid var(--line);font-weight:500}
+.btn.ghost:hover{background:var(--bg)}
+.btn.sm{padding:6px 12px;font-size:13px}
+.btn.danger{background:none;border:1px solid var(--err);color:var(--err);font-weight:500}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.tools input,.tools select{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.tools input{flex:1;min-width:200px}
+.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;min-width:760px}
+th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:12px 16px;border-bottom:1px solid var(--line)}
+td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tr.off td{color:var(--mut)}
+.who{display:flex;align-items:center;gap:12px}
+.av{width:38px;height:38px;border-radius:50%;background:var(--or-t);color:var(--or-d);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.who small{display:block;color:var(--mut)}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:13px;white-space:nowrap}
+.chip.adm{background:var(--or-t);border-color:var(--or);color:var(--or-d);font-weight:600}
+.st{font-size:13px;font-weight:600;color:var(--ok)}
+.st.off{color:var(--mut)}
+.empty{padding:40px;text-align:center;color:var(--mut)}
+.req{display:grid;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.card .chg{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.old{text-decoration:line-through;color:var(--mut)}
+.new{background:var(--ok-t);color:var(--ok);padding:2px 8px;border-radius:6px;font-weight:600}
+.acts{display:flex;gap:8px}
+td.t{white-space:nowrap;color:var(--mut)}
+dialog{border:0;border-radius:18px;padding:0;width:min(640px,94vw);box-shadow:0 20px 60px rgba(36,31,25,.3)}
+dialog::backdrop{background:rgba(36,31,25,.45)}
+form{padding:28px}
+form h2{margin:0 0 4px;font-size:22px}
+form>p{margin:0 0 20px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid .full{grid-column:1/-1}
+label{display:grid;gap:5px;font-size:13px;font-weight:600}
+label input,label select{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-weight:400;font-size:15px}
+label.bad input,label.bad select{border-color:var(--err);background:var(--err-t)}
+label em{font-style:normal;font-weight:400;color:var(--err);font-size:12px;display:none}
+label.bad em{display:block}
+.hint{background:var(--or-t);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--or-d)}
+#ferr{display:none;background:var(--err-t);color:var(--err);border-radius:10px;padding:10px 14px;margin-top:14px;font-weight:600;font-size:14px}
+.foot{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:9}
+#toast.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:800px){body{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px}nav{flex-direction:row;flex-wrap:wrap}nav button{border-left:0;border-bottom:3px solid transparent;border-radius:8px 8px 0 0}nav button[aria-current=page]{border-bottom-color:var(--or)}.me{margin:0}.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand">
+    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#F5921E"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M10 29a12 12 0 0 1 24 0z"/><path d="M8 32h28M22 15v-2"/><path d="M18 11c-1-1 1-2 0-3M26 11c-1-1 1-2 0-3" stroke-width="1.4"/></g></svg>
+    <div><b>Bon Appetit</b><span>Administración</span></div>
+  </div>
+  <nav aria-label="Secciones">
+    <button data-view="staff" aria-current="page">Funcionarios</button>
+    <button data-view="req">Solicitudes <span class="badge" id="nreq">0</span></button>
+    <button data-view="log" id="navlog" hidden>Auditoría</button>
+  </nav>
+  <div class="me">
+    <label for="me">Sesión iniciada como</label>
+    <select id="me"><option>Recursos Humanos</option><option>Administrador</option></select>
+  </div>
+</aside>
+
+<main>
+  <section id="v-staff">
+    <header class="top">
+      <div><h1>Funcionarios</h1><p id="count"></p></div>
+      <button class="btn" id="new">Nuevo funcionario</button>
+    </header>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Buscar por nombre, RUT o correo" aria-label="Buscar funcionario">
+      <select id="fr" aria-label="Filtrar por rol"></select>
+      <select id="fs" aria-label="Filtrar por estado"><option value="">Todos los estados</option><option value="1">Activos</option><option value="0">Inactivos</option></select>
+    </div>
+    <div class="wrap"><table>
+      <thead><tr><th>Funcionario</th><th>RUT</th><th>Rol</th><th>Teléfono</th><th>Estado</th><th><span style="position:absolute;left:-9999px">Acciones</span></th></tr></thead>
+      <tbody id="tb"></tbody>
+    </table></div>
+  </section>
+
+  <section id="v-req" hidden>
+    <header class="top"><div><h1>Solicitudes de cambio</h1><p>Los datos no cambian hasta que apruebes la solicitud.</p></div></header>
+    <div class="req" id="reqs"></div>
+  </section>
+
+  <section id="v-log" hidden>
+    <header class="top"><div><h1>Auditoría</h1><p>Registro de solo lectura. Se conserva al menos 12 meses.</p></div></header>
+    <div class="wrap"><table><thead><tr><th>Fecha y hora</th><th>Usuario</th><th>Acción</th></tr></thead><tbody id="lg"></tbody></table></div>
+  </section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <form id="f" novalidate>
+    <h2 id="dt">Nuevo funcionario</h2>
+    <p>El funcionario podrá entrar solo a las funciones de su rol.</p>
+    <div class="grid">
+      <label>Nombres<input name="nombres" autocomplete="off"></label>
+      <label>Apellidos<input name="apellidos" autocomplete="off"></label>
+      <label>RUT<input name="rut" placeholder="15.678.234-K" inputmode="text" autocomplete="off"><em>El formato del dato no es válido</em></label>
+      <label>Fecha de nacimiento<input name="nac" type="date"></label>
+      <label>Teléfono<input name="tel" placeholder="+56 9 1234 5678" inputmode="tel"><em>El formato del dato no es válido</em></label>
+      <label>Correo electrónico<input name="email" type="text" inputmode="email" autocomplete="off"><em>El formato del dato no es válido</em></label>
+      <label>Contacto de emergencia<input name="emerg" placeholder="Nombre y teléfono"></label>
+      <label>Género<select name="gen"><option value="">Seleccionar</option><option>Femenino</option><option>Masculino</option><option>Otro</option><option>Prefiero no decirlo</option></select></label>
+      <label class="full">Rol<select name="rol"></select></label>
+      <div class="hint full" id="hint"></div>
+    </div>
+    <div id="ferr" role="alert"></div>
+    <div class="foot"><button type="button" class="btn ghost" id="cancel">Cancelar</button><button type="submit" class="btn">Registrar</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ROLES={"Administrador":"Todo el sistema: reportes, auditoría y solicitudes de clientes.","Jefe de local":"Pedidos, mesas, inventario y reporte de ventas.","Garzón":"Toma de pedidos y gestión de mesas.","Cocina":"Pantalla de cocina y consulta de inventario.","Cajero":"Cobro de pedidos y ventas del turno.","Operador de food truck":"Pedidos y stock del food truck.","Recursos Humanos":"Registro y solicitudes de cambio del personal."};
+const dv=b=>{let s=0,m=2;for(const d of [...b].reverse()){s+=d*m;m=m==7?2:m+1}const r=11-s%11;return r==11?'0':r==10?'K':''+r};
+const fmtRut=v=>{v=v.replace(/[^0-9kK]/g,'').toUpperCase();if(v.length<2)return v;return v.slice(0,-1).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+'-'+v.slice(-1)};
+const mk=b=>fmtRut(b+dv(b));
+const now=()=>new Date().toLocaleString('es-CL',{dateStyle:'short',timeStyle:'short'});
+const ago=d=>new Date(Date.now()-d*864e5).toLocaleString('es-CL',{dateStyle:'short',timeStyle:'short'});
+let id=9,rid=3,me='Recursos Humanos',view='staff';
+const staff=[
+ {id:1,nombres:'Camila',apellidos:'Rojas Pérez',rut:mk('13456789'),tel:'+56 9 8123 4501',emerg:'Luis Rojas · +56 9 7001 2233',gen:'Femenino',nac:'1988-03-14',email:'camila.rojas@bonappetit.cl',rol:'Recursos Humanos',on:1},
+ {id:2,nombres:'Andrés',apellidos:'Contreras Lira',rut:mk('10234567'),tel:'+56 9 8123 4502',emerg:'Marta Lira · +56 9 7001 2234',gen:'Masculino',nac:'1980-11-02',email:'andres.contreras@bonappetit.cl',rol:'Administrador',on:1},
+ {id:3,nombres:'Valentina',apellidos:'Soto Mella',rut:mk('16789012'),tel:'+56 9 8123 4503',emerg:'Pía Mella · +56 9 7001 2235',gen:'Femenino',nac:'1991-07-21',email:'valentina.soto@bonappetit.cl',rol:'Jefe de local',on:1},
+ {id:4,nombres:'Matías',apellidos:'Herrera Díaz',rut:mk('18345210'),tel:'+56 9 8123 4504',emerg:'Rosa Díaz · +56 9 7001 2236',gen:'Masculino',nac:'1998-01-30',email:'matias.herrera@bonappetit.cl',rol:'Garzón',on:1},
+ {id:5,nombres:'Francisca',apellidos:'Araya Núñez',rut:mk('17654321'),tel:'+56 9 8123 4505',emerg:'Jorge Araya · +56 9 7001 2237',gen:'Femenino',nac:'1994-09-09',email:'francisca.araya@bonappetit.cl',rol:'Cocina',on:1},
+ {id:6,nombres:'Diego',apellidos:'Fuentes Ortiz',rut:mk('19012345'),tel:'+56 9 8123 4506',emerg:'Elena Ortiz · +56 9 7001 2238',gen:'Masculino',nac:'1999-05-17',email:'diego.fuentes@bonappetit.cl',rol:'Cajero',on:1},
+ {id:7,nombres:'Javiera',apellidos:'Muñoz Vega',rut:mk('18123456'),tel:'+56 9 8123 4507',emerg:'Ana Vega · +56 9 7001 2239',gen:'Femenino',nac:'1996-12-05',email:'javiera.munoz@bonappetit.cl',rol:'Operador de food truck',on:1},
+ {id:8,nombres:'Tomás',apellidos:'Bravo Campos',rut:mk('19876543'),tel:'+56 9 8123 4508',emerg:'Inés Campos · +56 9 7001 2240',gen:'Masculino',nac:'2000-02-25',email:'tomas.bravo@bonappetit.cl',rol:'Garzón',on:0}];
+const reqs=[
+ {id:1,sid:7,campo:'apellidos',antes:'Muñoz Vega',des:'Muñoz Soto',motivo:'Cambio de apellido por matrimonio',f:ago(1)},
+ {id:2,sid:4,campo:'rut',antes:staff[3].rut,des:mk('18345201'),motivo:'Error de digitación al registrarme',f:ago(0)}];
+const log=[{t:ago(6),u:'Recursos Humanos',a:'Registró al funcionario Tomás Bravo Campos (Garzón)'},{t:ago(3),u:'Recursos Humanos',a:'Desactivó la cuenta de Tomás Bravo Campos'},{t:ago(1),u:'Administrador',a:'Cambió el stock de “Harina de trigo”: 12 kg → 20 kg'}];
+const audit=a=>{log.unshift({t:now(),u:me,a});renderLog()};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),3200)};
+const full=s=>s.nombres+' '+s.apellidos;
+
+function renderStaff(){
+  const q=$('#q').value.toLowerCase().trim(),fr=$('#fr').value,fs=$('#fs').value;
+  const list=staff.filter(s=>(!q||(full(s)+s.rut+s.email).toLowerCase().includes(q))&&(!fr||s.rol==fr)&&(!fs||String(s.on)==fs));
+  $('#count').textContent=staff.filter(s=>s.on).length+' activos de '+staff.length+' funcionarios';
+  $('#tb').innerHTML=list.length?list.map(s=>`<tr class="${s.on?'':'off'}"><td><div class="who"><div class="av">${esc(s.nombres[0]+s.apellidos[0])}</div><div>${esc(full(s))}<small>${esc(s.email)}</small></div></div></td><td>${esc(s.rut)}</td><td><span class="chip ${s.rol=='Administrador'?'adm':''}">${esc(s.rol)}</span></td><td>${esc(s.tel)}</td><td><span class="st ${s.on?'':'off'}">${s.on?'Activo':'Inactivo'}</span></td><td><button class="btn sm ${s.on?'danger':'ghost'}" data-tog="${s.id}">${s.on?'Desactivar':'Reactivar'}</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">Ningún funcionario coincide con la búsqueda. Prueba con otro nombre o RUT.</td></tr>';
+}
+function renderReq(){
+  $('#nreq').textContent=reqs.length;$('#nreq').hidden=!reqs.length;
+  $('#reqs').innerHTML=reqs.length?reqs.map(r=>{const s=staff.find(x=>x.id==r.sid);return `<div class="card"><div><strong>${esc(full(s))}</strong> <span class="chip">${esc(s.rol)}</span><div class="chg">Cambio de ${r.campo==='rut'?'RUT':esc(r.campo)}: <span class="old">${esc(r.antes)}</span><span class="new">${esc(r.des)}</span></div><small style="color:var(--mut)">Motivo: ${esc(r.motivo)} · Solicitado ${esc(r.f)}</small></div><div class="acts"><button class="btn ghost sm" data-no="${r.id}">Rechazar</button><button class="btn sm" data-ok="${r.id}">Aprobar</button></div></div>`}).join(''):'<div class="card empty" style="display:block">No hay solicitudes pendientes. Cuando un funcionario pida cambiar su nombre, apellidos, género o RUT, aparecerá aquí.</div>';
+}
+function renderLog(){$('#lg').innerHTML=log.map(l=>`<tr><td class="t">${esc(l.t)}</td><td>${esc(l.u)}</td><td>${esc(l.a)}</td></tr>`).join('')}
+function show(v){
+  if(v=='log'&&me!='Administrador')v='staff';view=v;
+  for(const k of ['staff','req','log'])$('#v-'+k).hidden=k!=v;
+  document.querySelectorAll('nav button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.view==v)||b.removeAttribute('aria-current'));
+  document.querySelectorAll('nav button[data-view='+v+']').forEach(b=>b.setAttribute('aria-current','page'));
+}
+
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.view)};
+$('#me').onchange=e=>{me=e.target.value;$('#navlog').hidden=me!='Administrador';show(view)};
+['#q','#fr','#fs'].forEach(s=>$(s).oninput=renderStaff);
+$('#tb').onclick=e=>{const b=e.target.closest('[data-tog]');if(!b)return;const s=staff.find(x=>x.id==b.dataset.tog);s.on=s.on?0:1;audit((s.on?'Reactivó':'Desactivó')+' la cuenta de '+full(s));toast(s.on?'Cuenta reactivada':'Cuenta desactivada');renderStaff()};
+$('#reqs').onclick=e=>{
+  const ok=e.target.closest('[data-ok]'),no=e.target.closest('[data-no]');if(!ok&&!no)return;
+  const i=reqs.findIndex(r=>r.id==(ok||no).dataset[ok?'ok':'no']),r=reqs[i],s=staff.find(x=>x.id==r.sid);
+  if(ok){s[r.campo]=r.des;audit(`Aprobó el cambio de ${r.campo} de ${full(s)}: ${r.antes} → ${r.des}`)}else audit(`Rechazó el cambio de ${r.campo} de ${full(s)}`);
+  reqs.splice(i,1);toast(ok?'Solicitud aprobada':'Solicitud rechazada');renderReq();renderStaff();
+};
+
+/* Formulario: Nuevo funcionario */
+const f=$('#f');
+f.rol.innerHTML=Object.keys(ROLES).map(r=>`<option>${r}</option>`).join('');
+$('#fr').innerHTML='<option value="">Todos los roles</option>'+Object.keys(ROLES).map(r=>`<option>${r}</option>`).join('');
+const hint=()=>$('#hint').innerHTML=`<strong>${esc(f.rol.value)}</strong> tendrá acceso a: ${esc(ROLES[f.rol.value])}`;
+f.rol.onchange=hint;
+f.rut.oninput=()=>f.rut.value=fmtRut(f.rut.value);
+$('#new').onclick=()=>{f.reset();hint();clear();$('#dlg').showModal();f.nombres.focus()};
+$('#cancel').onclick=()=>$('#dlg').close();
+function clear(){f.querySelectorAll('label').forEach(l=>l.classList.remove('bad'));$('#ferr').style.display='none'}
+function fail(msg,names){clear();names.forEach(n=>f[n].closest('label').classList.add('bad'));const e=$('#ferr');e.textContent=msg;e.style.display='block'}
+f.onsubmit=e=>{
+  e.preventDefault();
+  const d=Object.fromEntries(new FormData(f).entries());Object.keys(d).forEach(k=>d[k]=d[k].trim());
+  const empty=Object.keys(d).filter(k=>!d[k]);
+  if(empty.length)return fail('Debe rellenar todos los campos obligatorios',empty);
+  const bad=[];
+  if(!/^\d{7,8}-[\dK]$/.test(d.rut.replace(/\./g,'')))bad.push('rut');
+  if(!/^\+?[\d\s]{8,15}$/.test(d.tel))bad.push('tel');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email))bad.push('email');
+  if(bad.length)return fail('El formato del dato no es válido',bad);
+  const num=x=>x.replace(/\./g,'');
+  if(staff.some(s=>num(s.rut)==num(d.rut)||s.email.toLowerCase()==d.email.toLowerCase()))return fail('El RUT o el correo ya se encuentran registrados',['rut','email']);
+  staff.push({id:id++,...d,on:1});
+  audit(`Registró al funcionario ${d.nombres} ${d.apellidos} (${d.rol})`);
+  $('#dlg').close();toast('El funcionario ha sido registrado correctamente');renderStaff();
+};
+
+renderStaff();renderReq();renderLog();
+</script>
+</body>
+</html>
