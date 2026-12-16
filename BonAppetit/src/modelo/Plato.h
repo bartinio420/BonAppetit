@@ -15,6 +15,9 @@ struct DatosPlato {
     int picante = 0;         // 0 = nada, 3 = muy picante
     bool disponible = true;
     std::set<int> alergenos;  // ids de los alergenos que contiene
+    int validadoPor = 0;      // id del usuario de Cocina que valido la informacion; 0 = sin validar
+    std::string validadoPorNombre;  // para mostrarlo en la pantalla de Cocina
+    std::string validadoEn;         // fecha y hora de la validacion
 };
 
 // Clase base abstracta: no se puede crear un "Plato" a secas,
@@ -39,9 +42,11 @@ public:
 
     const std::set<int>& alergenos() const { return datos_.alergenos; }
 
-    void setId(int id) { datos_.id = id; }
+    bool estaValidado() const { return datos_.validadoPor != 0; }  // un plato sin validar nunca se recomienda
+    const std::string& validadoPorNombre() const { return datos_.validadoPorNombre; }
+    const std::string& validadoEn() const { return datos_.validadoEn; }
+
     void setAlergenos(std::set<int> alergenos) { datos_.alergenos = std::move(alergenos); }
-    void setDisponible(bool disponible) { datos_.disponible = disponible; }
 
 private:
     DatosPlato datos_;
@@ -79,5 +84,4 @@ public:
 class FabricaPlatos {
 public:
     static std::unique_ptr<Plato> crear(const std::string& categoria, const DatosPlato& datos);
-    static const std::vector<std::string>& categorias();
 };

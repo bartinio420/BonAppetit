@@ -7,25 +7,24 @@
   <link rel="icon" href="img/icono.png">
   <link rel="stylesheet" href="css/estilos.css">
 </head>
-<body>
+<body class="fondo-chef">
   <div class="principal">
     <header class="barra"><div><h1>Platos para ti</h1>
       <p class="suave">Según tus alergias, tus preferencias y lo que has calificado.</p></div></header>
     <main>
-      <form class="acciones" id="form-filtros">
-        <label class="selector-local">Tipo de plato
-          <select name="categoria">
-            <option value="">Todos</option><option>Entrada</option><option>Fondo</option><option>Postre</option><option>Bebida</option>
-          </select>
-        </label>
-        <button class="boton primario" type="submit">Recomendar</button>
-      </form>
+      <div class="filtros centrada" id="filtros" role="group" aria-label="Tipo de plato">
+        <button type="button" class="filtro activo" data-categoria="" aria-pressed="true">Todos</button>
+        <button type="button" class="filtro" data-categoria="Entrada" aria-pressed="false">Entrada</button>
+        <button type="button" class="filtro" data-categoria="Fondo" aria-pressed="false">Fondo</button>
+        <button type="button" class="filtro" data-categoria="Postre" aria-pressed="false">Postre</button>
+        <button type="button" class="filtro" data-categoria="Bebida" aria-pressed="false">Bebida</button>
+      </div>
       <p class="error-login" id="error-reco" role="alert" hidden></p>
       <div class="recomendaciones" id="lista"></div>
     </main>
   </div>
-  <script src="js/validacion.js"></script>
   <script src="js/api.js"></script>
+  <script src="js/pantalla.js"></script>
   <script src="js/recomendador.js"></script>
 </body>
 </html>

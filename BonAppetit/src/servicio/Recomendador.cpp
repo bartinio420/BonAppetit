@@ -6,12 +6,11 @@
 bool Recomendador::cumple(const Plato& plato, const Preferencias& p) const {
     if (!plato.estaDisponible()) return false;
     if (p.rechazados.count(plato.id())) return false;
+    if (!plato.estaValidado()) return false;  // regla 3: nada que cocina no haya validado
     for (int alergeno : plato.alergenos())
         if (p.alergias.count(alergeno)) return false;
     if (p.vegetariano && !plato.esVegetariano()) return false;
     if (p.sinGluten && !plato.esSinGluten()) return false;
-    if (plato.picante() > p.picanteMaximo) return false;
-    if (p.presupuesto > 0 && plato.precio() > p.presupuesto) return false;
     if (!p.categoria.empty() && plato.categoria() != p.categoria) return false;
     return true;
 }

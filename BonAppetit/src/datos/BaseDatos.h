@@ -17,12 +17,8 @@ class BaseDatos {
 public:
     static BaseDatos& instancia();
 
-    void abrir(const ConfiguracionBd& config);  // crea la base de datos si no existe
-    void crearTablas();          // crea el esquema si no existe
-    void cargarDatosIniciales(); // menu, locales, mesas y usuarios de ejemplo (solo si esta vacia)
+    void abrir(const ConfiguracionBd& config);  // se conecta a la base que creo php/instalar.php
 
-    void ejecutar(const std::string& sql);  // acepta varias sentencias separadas por ;
-    int ultimoId() const;
     std::string escapar(const std::string& texto) const;
     void* conexion() const { return conexion_; }  // MYSQL*, void* para no incluir mysql.h aca
 

@@ -27,7 +27,7 @@ public:
 
     // Recomienda para un cliente registrado: alergias y preferencias salen de su perfil;
     // los platos que califico <= 2 quedan excluidos.
-    ResultadoRecomendacion recomendarPara(int usuarioId, const std::string& categoria, int presupuesto);
+    ResultadoRecomendacion recomendarPara(int usuarioId, const std::string& categoria);
 
     // Reentrena el modelo con todas las valoraciones y lo guarda en la base de datos.
     ModeloIA::Entrenamiento entrenar();

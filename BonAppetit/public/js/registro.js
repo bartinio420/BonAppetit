@@ -1,36 +1,35 @@
-const form = document.getElementById('form-registro');
-dibujarCamposPerfil(form).catch((err) => mostrarError('error-registro', err.message));
-
-form.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  mostrarError('error-registro', '');
-
-  const vacio = (v) => v.trim() === '';
-  const obligatorio = (regla, mensaje) => (v) => (vacio(v) ? 'Campo obligatorio' : regla(v) || mensaje);
-  const bien = validarFormulario(form, {
-    nombre: obligatorio(Validar.nombre, 'Ingrese su nombre (2 a 80 caracteres)'),
-    rut: obligatorio(Validar.rut, 'RUT no válido'),
-    correo: obligatorio(Validar.correo, 'Correo no válido'),
-    clave: obligatorio(Validar.clave, 'Mínimo 8 caracteres, con letras y números'),
-  });
-  const alergiasBien = validarAlergias(form);
-  const consentimientoBien = marcar(form.consentimiento, form.consentimiento.checked);
-  if (!bien || !alergiasBien || !consentimientoBien) {
-    return mostrarError('error-registro', 'Debe rellenar todos los campos obligatorios');  // sin llamar al servidor
+// Crear cuenta de cliente.
+class PantallaRegistro extends Pantalla {
+  constructor() {
+    super('registro');
+    this.formulario = new Formulario('form-registro', () => this.enviar());
+    this.perfil = new CamposPerfil(this.formulario, this.api);
+    this.intentar(() => this.perfil.dibujar());
   }
 
-  try {
-    const { mensaje } = await api('registro', {
-      nombre: form.nombre.value.trim(),
-      rut: form.rut.value.trim(),
-      correo: form.correo.value.trim(),
-      clave: form.clave.value,
-      consentimiento: true,
-      ...leerCamposPerfil(form),
+  async enviar() {
+    const f = this.formulario;
+    const bien = f.validar({
+      nombre: Validador.obligatorio(Validador.nombre, 'Ingrese su nombre (2 a 80 caracteres)'),
+      rut: Validador.obligatorio(Validador.rut, 'RUT no válido'),
+      correo: Validador.obligatorio(Validador.correo, 'Correo no válido'),
+      clave: (v) => (v === '' ? 'Campo obligatorio' : Validador.clave(v) || 'Mínimo 8 caracteres, con letras y números'),
     });
-    mostrarError('error-registro', mensaje, true);
-    setTimeout(() => (location.href = 'login.html'), 1200);
-  } catch (err) {
-    mostrarError('error-registro', err.message);
+    const alergiasBien = this.perfil.validar();
+    const consentimiento = f.campo('consentimiento');
+    const consentimientoBien = f.marcar(consentimiento, consentimiento.checked);
+    if (!bien || !alergiasBien || !consentimientoBien) {
+      return this.error('Debe rellenar todos los campos obligatorios');  // sin llamar al servidor
+    }
+    await this.intentar(async () => {
+      const { mensaje } = await this.api.pedir('registro', {
+        nombre: f.texto('nombre'), rut: f.texto('rut'), correo: f.texto('correo'), clave: f.campo('clave').value,
+        consentimiento: true, ...this.perfil.leer(),
+      });
+      this.mensaje('error-registro', mensaje, true);
+      setTimeout(() => (location.href = 'login.html'), 1200);
+    });
   }
-});
+}
+
+new PantallaRegistro();

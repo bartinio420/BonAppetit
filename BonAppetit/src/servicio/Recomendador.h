@@ -17,7 +17,7 @@ struct Recomendacion {
 
 // Recomienda platos del menu. Dos etapas:
 //  1) FILTRO DURO (cumple): descarta lo que el cliente no puede o no quiere comer. Nunca lo salta el modelo.
-//     Alergias, platos que califico mal, preferencias, disponibilidad, presupuesto y categoria.
+//     Alergias, platos que califico mal, preferencias, disponibilidad y categoria.
 //  2) ORDEN: el ModeloIA puntua lo que sobrevivio al filtro.
 class Recomendador {
 public:

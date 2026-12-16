@@ -1,11 +1,11 @@
 #pragma once
-#include "../modelo/Valoracion.h"
-#include "Repositorio.h"
+#include <memory>
+#include <vector>
 
-class RepositorioValoraciones : public Repositorio<Valoracion> {
+#include "../modelo/Valoracion.h"
+
+// Lee las valoraciones que guarda PHP (calificar.html); con ellas se entrena el modelo.
+class RepositorioValoraciones {
 public:
-    std::vector<std::unique_ptr<Valoracion>> listar() override;
-    std::unique_ptr<Valoracion> buscar(int id) override;
-    void guardar(Valoracion& valoracion) override;  // un cliente tiene una sola valoracion por plato
-    void eliminar(int id) override;
+    std::vector<std::unique_ptr<Valoracion>> listar();
 };

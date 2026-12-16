@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bon Appetit - Carta</title>
+  <link rel="icon" href="img/icono.png">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="carta">
+  <div class="principal">
+    <header class="barra"><div><h1>Carta</h1></div><span class="pastilla">Bon Appetit</span></header>
+    <main>
+      <button type="button" class="boton texto volver" id="volver" hidden>← Volver</button>
+      <div id="seleccion">
+        <h2 class="centrado-texto">¿En dónde se encuentra?</h2>
+        <p class="subtitulo">Descubre nuestras opciones gastronómicas</p>
+        <div class="elegir-local" role="group" aria-label="Local">
+          <button type="button" class="local-opcion" data-local="foodtruck"><img src="img/foodtruck.jpg" alt=""><span>Foodtruck</span><small>Una experiencia sobre ruedas</small></button>
+          <button type="button" class="local-opcion" data-local="restaurante"><img src="img/restaurante.jpg" alt=""><span>Restaurante</span><small>Disfruta nuestros espacios</small></button>
+        </div>
+      </div>
+      <p class="error-login" id="error-carta" role="alert" hidden></p>
+      <div class="filtros centrada" id="filtros" hidden></div>
+      <div class="recomendaciones" id="lista"></div>
+    </main>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/pantalla.js"></script>
+  <script src="js/carta.js"></script>
+</body>
+</html>

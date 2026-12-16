@@ -1,11 +1,11 @@
 #pragma once
-#include "../modelo/Plato.h"
-#include "Repositorio.h"
+#include <memory>
+#include <vector>
 
-class RepositorioPlatos : public Repositorio<Plato> {
+#include "../modelo/Plato.h"
+
+// Lee el menu (con sus alergenos) que guarda PHP. El recomendador no escribe platos.
+class RepositorioPlatos {
 public:
-    std::vector<std::unique_ptr<Plato>> listar() override;
-    std::unique_ptr<Plato> buscar(int id) override;
-    void guardar(Plato& plato) override;
-    void eliminar(int id) override;
+    std::vector<std::unique_ptr<Plato>> listar();
 };

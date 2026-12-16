@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cctype>
 #include <cmath>
+#include <set>
 
 #include "../../libs/json.hpp"
 
@@ -13,23 +14,58 @@ double acotar(double x, double minimo, double maximo) { return std::max(minimo, 
 const std::map<std::string, double> VOCABULARIO_BASE = {
     {"rico", 1},    {"rica", 1},     {"delicioso", 1}, {"deliciosa", 1}, {"excelente", 1}, {"sabroso", 1},
     {"perfecto", 1}, {"genial", 1},  {"bueno", 1},     {"buena", 1},     {"recomendable", 1},
-    {"malo", -1},   {"mala", -1},    {"horrible", -1}, {"frio", -1},     {"fria", -1},     {"salado", -1},
+    {"lindo", 1},   {"mal", -1},     {"feo", -1},      {"malo", -1},   {"mala", -1},    {"horrible", -1}, {"frio", -1},     {"fria", -1},     {"salado", -1},
     {"insipido", -1}, {"pesimo", -1}, {"asqueroso", -1}, {"duro", -1},   {"crudo", -1},     {"caro", -1},
 };
 
-// Minusculas ASCII y letras/digitos; los bytes >= 0x80 (acentos UTF-8) se tratan como letra.
+// Palabras que no aportan sentimiento por si solas (negaciones y relleno): no se aprenden.
+const std::set<std::string> NEGACIONES = {"no", "nunca", "nada", "ni", "sin", "tampoco"};
+const std::set<std::string> RELLENO = {"con", "que", "muy", "del", "los", "las", "una", "por", "pero", "mas", "fue", "era"};
+
+// Letra base de una tilde UTF-8 de dos bytes (0xC3 xx): a-e-i-o-u-n en minuscula o mayuscula; 0 si no es una de ellas.
+char sinTilde(unsigned char segundo) {
+    switch (segundo) {
+        case 0xA1: case 0x81: return 'a';
+        case 0xA9: case 0x89: return 'e';
+        case 0xAD: case 0x8D: return 'i';
+        case 0xB3: case 0x93: return 'o';
+        case 0xBA: case 0x9A: case 0xBC: case 0x9C: return 'u';
+        case 0xB1: case 0x91: return 'n';
+        default: return 0;
+    }
+}
+
+// Minusculas ASCII sin tildes ("Pésimo" = "pesimo"). Una palabra a 1-2 posiciones despues de una negacion
+// va con prefijo "!" ("no estaba rico" -> "!estaba", "!rico").
+// shortcut: la ventana de 2 palabras no corta en puntuacion; subir a analisis de frases si hace falta.
 std::vector<std::string> palabrasDe(const std::string& texto) {
     std::vector<std::string> palabras;
     std::string actual;
-    for (unsigned char c : texto) {
-        if (std::isalnum(c) || c >= 0x80) {
-            actual += static_cast<char>(c < 0x80 ? std::tolower(c) : c);
+    for (size_t i = 0; i < texto.size(); i++) {
+        unsigned char c = texto[i];
+        char base = 0;
+        if (c == 0xC3 && i + 1 < texto.size() && (base = sinTilde(texto[i + 1])) != 0) i++;
+        if (base) {
+            actual += base;
+        } else if (std::isalnum(c)) {
+            actual += static_cast<char>(std::tolower(c));
         } else if (!actual.empty()) {
             palabras.push_back(actual);
             actual.clear();
         }
     }
     if (!actual.empty()) palabras.push_back(actual);
+
+    int negadas = 0;  // cuantas palabras mas siguen bajo una negacion
+    for (auto& palabra : palabras) {
+        bool esNegacion = NEGACIONES.count(palabra) > 0;
+        if (esNegacion) {
+            negadas = 2;
+        } else if (negadas > 0) {
+            palabra.insert(palabra.begin(), '!');
+            negadas--;
+        }
+    }
     return palabras;
 }
 }  // namespace
@@ -75,8 +111,15 @@ double ModeloIA::sentimientoTexto(const std::string& texto, bool& hayPalabras) c
     int n = 0;
     for (const auto& palabra : palabrasDe(texto)) {
         auto it = palabras_.find(palabra);
-        if (it == palabras_.end()) continue;
-        suma += it->second;
+        double polaridad;
+        if (it != palabras_.end()) {
+            polaridad = it->second;
+        } else if (palabra[0] == '!' && (it = palabras_.find(palabra.substr(1))) != palabras_.end()) {
+            polaridad = -it->second;  // negada y sin ejemplos propios: se invierte
+        } else {
+            continue;
+        }
+        suma += polaridad;
         n++;
     }
     hayPalabras = n > 0;
@@ -90,12 +133,13 @@ double ModeloIA::sentimientoPlato(int platoId, int ignorarValoracion) const {
     if (it != porPlato_.end()) {
         for (int i : it->second) {
             if (valoraciones_[i].id == ignorarValoracion && ignorarValoracion != 0) continue;
+            // El tono del texto se promedia con la nota de esa misma opinion: un comentario sin palabras conocidas
+            // ("poco queso") o con una sola buena ("estaba rica") no puede tapar un 1 o un 2 en estrellas.
             bool hay = false;
             double s = sentimientoTexto(valoraciones_[i].comentario, hay);
-            if (hay) {
-                suma += s;
-                n++;
-            }
+            double nota = (valoraciones_[i].calificacion - 3) / 2.0;
+            suma += hay ? (s + nota) / 2 : nota;
+            n++;
         }
     }
     return n ? (suma / n + 1.0) / 2.0 : 0.5;
@@ -104,10 +148,9 @@ double ModeloIA::sentimientoPlato(int platoId, int ignorarValoracion) const {
 // Parecido entre dos platos de 0 a 1: misma categoria pesa mas que el resto.
 double ModeloIA::parecido(const Plato& a, const Plato& b) const {
     double p = 0;
-    p += a.categoria() == b.categoria() ? 0.4 : 0;
-    p += a.esVegetariano() == b.esVegetariano() ? 0.15 : 0;
-    p += a.esSinGluten() == b.esSinGluten() ? 0.15 : 0;
-    p += 0.15 * (1.0 - std::abs(a.picante() - b.picante()) / 3.0);
+    p += a.categoria() == b.categoria() ? 0.45 : 0;
+    p += a.esVegetariano() == b.esVegetariano() ? 0.2 : 0;
+    p += a.esSinGluten() == b.esSinGluten() ? 0.2 : 0;
     p += 0.15 * (1.0 - std::abs(a.precio() - b.precio()) / static_cast<double>(precioMaximo_));
     return p;
 }
@@ -154,7 +197,8 @@ void ModeloIA::aprenderVocabulario() {
         std::sort(palabras.begin(), palabras.end());
         palabras.erase(std::unique(palabras.begin(), palabras.end()), palabras.end());
         for (const auto& palabra : palabras) {
-            if (palabra.size() < 4) continue;  // ignora "de", "con", "muy"...
+            const std::string base = palabra[0] == '!' ? palabra.substr(1) : palabra;
+            if (base.size() < 3 || RELLENO.count(base) || NEGACIONES.count(base)) continue;  // ignora "de", "con", "muy"...
             acumulado[palabra].first += v.calificacion;
             acumulado[palabra].second++;
         }

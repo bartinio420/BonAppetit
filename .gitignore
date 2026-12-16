@@ -3,7 +3,9 @@
 *.dll
 *.o
 *.db
-BonAppetit/libs/sqlite3.*
-BonAppetit/libs/httplib.h
 # Temporales de Office
 ~$*
+# Entorno y datos descargados del entrenamiento (2,3 GB)
+ia/.venv/
+ia/datos_*/
+__pycache__/

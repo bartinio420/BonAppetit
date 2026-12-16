@@ -7,19 +7,35 @@
   <link rel="icon" href="img/icono.png">
   <link rel="stylesheet" href="css/estilos.css">
 </head>
-<body>
+<body class="fondo-beige">
   <div class="principal">
-    <header class="barra"><div><h1>Modelo de recomendación</h1>
-      <p class="suave">Reentrena la IA con las calificaciones y comentarios de los clientes.</p></div></header>
+    <header class="barra"><div><h1>Administración</h1>
+      <p class="suave">Reentrena la IA y exporta los datos del negocio.</p></div></header>
     <main>
       <div class="panel" style="max-width:560px">
         <button class="boton primario" id="entrenar" type="button">Entrenar modelo</button>
         <p class="error-login" id="resultado" role="alert" hidden style="margin-top:14px"></p>
       </div>
+      <div class="panel" style="max-width:560px;margin-top:20px">
+        <h2>Exportar datos</h2>
+        <label class="campo">Datos
+          <select id="tipo"><option value="pedidos">Pedidos</option><option value="calificaciones">Calificaciones</option><option value="personal">Personal</option><option value="platos">Platos</option></select>
+        </label>
+        <div class="botones">
+          <button class="boton" id="excel" type="button">Exportar a Excel</button>
+          <button class="boton" id="pdf" type="button">Exportar a PDF</button>
+        </div>
+        <p class="error-login" id="error-exportar" role="alert" hidden></p>
+      </div>
+      <h2 style="margin-top:28px">Platos</h2>
+      <div class="panel sin-relleno">
+        <table class="tabla"><thead id="platos-cab"></thead><tbody id="platos-cuerpo"></tbody></table>
+      </div>
+      <p class="error-login" id="error-platos" role="alert" hidden></p>
     </main>
   </div>
-  <script src="js/validacion.js"></script>
   <script src="js/api.js"></script>
+  <script src="js/pantalla.js"></script>
   <script src="js/admin.js"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 @echo off
-rem Compila Bon Appetit en Windows con MinGW-w64 (g++ de MSYS2). Deja BonAppetit.exe en esta carpeta.
+rem Compila el recomendador (C++) de Bon Appetit en Windows con MinGW-w64 (g++ de MSYS2). Deja BonAppetit.exe en esta carpeta.
 rem Necesita MySQL Server instalado: usa su carpeta include\ y lib\ (libmysql).
 
 if "%MYSQL_DIR%"=="" set MYSQL_DIR=C:\Program Files\MySQL\MySQL Server 8.4
@@ -13,14 +13,11 @@ if not exist "%MYSQL_DIR%\include\mysql.h" (
 echo Compilando Bon Appetit...
 g++ -std=c++17 -O2 -D_WIN32_WINNT=0x0A00 -I"%MYSQL_DIR%\include" ^
     src\main.cpp ^
-    src\modelo\Plato.cpp src\modelo\Mesa.cpp src\modelo\Pedido.cpp ^
-    src\datos\BaseDatos.cpp src\datos\RepositorioPlatos.cpp src\datos\RepositorioLocales.cpp ^
-    src\datos\RepositorioMesas.cpp src\datos\RepositorioPedidos.cpp src\datos\RepositorioUsuarios.cpp ^
+    src\modelo\Plato.cpp ^
+    src\datos\BaseDatos.cpp src\datos\RepositorioPlatos.cpp src\datos\RepositorioPedidos.cpp ^
     src\datos\RepositorioValoraciones.cpp src\datos\RepositorioPerfiles.cpp src\datos\RepositorioModelo.cpp ^
     src\servicio\Recomendador.cpp src\servicio\ModeloIA.cpp ^
-    src\controladores\ControladorLocales.cpp src\controladores\ControladorPlatos.cpp ^
-    src\controladores\ControladorMesas.cpp src\controladores\ControladorPedidos.cpp ^
-    src\controladores\ControladorRecomendador.cpp src\controladores\ControladorSesion.cpp ^
+    src\controladores\ControladorRecomendador.cpp ^
     "%MYSQL_DIR%\lib\libmysql.dll" -o BonAppetit.exe -static ^
      || goto error
 

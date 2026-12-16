@@ -14,10 +14,6 @@ std::vector<Valoracion> ControladorRecomendador::todasLasValoraciones() {
 }
 
 ResultadoRecomendacion ControladorRecomendador::recomendar(const Preferencias& preferencias) {
-    if (preferencias.picanteMaximo < 0 || preferencias.picanteMaximo > 3)
-        throw std::invalid_argument("El nivel de picante va de 0 a 3");
-    if (preferencias.presupuesto < 0) throw std::invalid_argument("El presupuesto no puede ser negativo");
-
     Preferencias efectivas = preferencias;
     const auto valoraciones = todasLasValoraciones();
     for (const auto& v : valoraciones)
@@ -33,11 +29,9 @@ ResultadoRecomendacion ControladorRecomendador::recomendar(const Preferencias& p
     return resultado;
 }
 
-ResultadoRecomendacion ControladorRecomendador::recomendarPara(int usuarioId, const std::string& categoria,
-                                                               int presupuesto) {
+ResultadoRecomendacion ControladorRecomendador::recomendarPara(int usuarioId, const std::string& categoria) {
     Preferencias p = perfiles_.cargar(usuarioId);
     p.categoria = categoria;
-    if (presupuesto > 0) p.presupuesto = presupuesto;
     return recomendar(p);
 }
 

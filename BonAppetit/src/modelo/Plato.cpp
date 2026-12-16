@@ -16,8 +16,3 @@ std::unique_ptr<Plato> FabricaPlatos::crear(const std::string& categoria, const 
     if (categoria == "Bebida") return std::make_unique<Bebida>(datos);
     throw std::invalid_argument("Categoría de plato desconocida: " + categoria);
 }
-
-const std::vector<std::string>& FabricaPlatos::categorias() {
-    static const std::vector<std::string> lista = {"Entrada", "Fondo", "Postre", "Bebida"};
-    return lista;
-}

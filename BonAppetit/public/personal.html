@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bon Appetit - Administración de personal</title>
+  <link rel="icon" href="img/icono.png">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="fondo-beige">
+  <div class="principal">
+    <header class="barra">
+      <div><h1>Administración de personal</h1><p class="suave" id="resumen"></p></div>
+      <div class="botones" style="margin:0">
+        <button class="boton" id="abrir-solicitud" type="button">Solicitar cambio de mis datos</button>
+        <button class="boton primario" id="abrir-nuevo" type="button" hidden>Nuevo funcionario</button>
+      </div>
+    </header>
+    <main>
+      <p class="error-login" id="error-personal" role="alert" hidden></p>
+      <p class="error-login ok" id="aviso-personal" role="status" hidden></p>
+
+      <div class="filtros" id="pestanas" role="tablist" hidden style="margin-bottom:16px">
+        <button class="filtro activo" type="button" role="tab" data-vista="staff">Funcionarios</button>
+        <button class="filtro" type="button" role="tab" data-vista="req">Solicitudes <span class="etiqueta" id="n-req">0</span></button>
+        <button class="filtro" type="button" role="tab" data-vista="log" id="pestana-log" hidden>Auditoría</button>
+      </div>
+
+      <section id="v-staff" hidden>
+        <form class="acciones" id="filtros" role="search">
+          <input type="text" id="q" placeholder="Buscar por nombre, RUT o correo" aria-label="Buscar funcionario" style="flex:1;min-width:220px">
+          <select id="f-cargo" aria-label="Filtrar por cargo"></select>
+          <select id="f-estado" aria-label="Filtrar por estado">
+            <option value="">Todos los estados</option><option value="1">Activos</option><option value="0">Inactivos</option>
+          </select>
+        </form>
+        <div class="panel sin-relleno">
+          <table class="tabla">
+            <thead><tr><th>Funcionario</th><th>RUT</th><th>Cargo</th><th>Teléfono</th><th>Estado</th><th><span class="solo-lector">Acciones</span></th></tr></thead>
+            <tbody id="tb"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="v-req" hidden>
+        <p class="suave" style="margin-bottom:12px">Los datos no cambian hasta que apruebes la solicitud.</p>
+        <div id="solicitudes"></div>
+      </section>
+
+      <section id="v-log" hidden>
+        <p class="suave" style="margin-bottom:12px">Registro de solo lectura. Se conserva al menos 12 meses.</p>
+        <div class="panel sin-relleno">
+          <table class="tabla"><thead><tr><th>Fecha y hora</th><th>Usuario</th><th>Acción</th></tr></thead><tbody id="lg"></tbody></table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="dlg-nuevo" aria-labelledby="t-nuevo">
+    <form id="form-nuevo" novalidate>
+      <h2 id="t-nuevo">Nuevo funcionario</h2>
+      <p class="suave" style="margin-bottom:14px">Podrá entrar con su RUT y la contraseña inicial, solo a las funciones de su cargo.</p>
+      <div class="fila">
+        <label class="campo">Nombres<input type="text" name="nombres" maxlength="60" autocomplete="off"><span class="msg">Ingrese los nombres (2 a 60 caracteres)</span></label>
+        <label class="campo">Apellidos<input type="text" name="apellidos" maxlength="60" autocomplete="off"><span class="msg">Ingrese los apellidos (2 a 60 caracteres)</span></label>
+      </div>
+      <div class="fila">
+        <label class="campo">RUT<input type="text" name="rut" placeholder="12.345.678-5" autocomplete="off"><span class="msg">RUT no válido</span></label>
+        <label class="campo">Fecha de nacimiento<input type="date" name="nacimiento"><span class="msg">Debe ser mayor de 18 años</span></label>
+      </div>
+      <div class="fila">
+        <label class="campo">Teléfono<input type="text" name="telefono" placeholder="+56 9 1234 5678" inputmode="tel"><span class="msg">Teléfono no válido</span></label>
+        <label class="campo">Correo electrónico<input type="email" name="correo" maxlength="120" autocomplete="off"><span class="msg">Correo no válido</span></label>
+      </div>
+      <div class="fila">
+        <label class="campo">Contacto de emergencia<input type="text" name="emergencia" maxlength="120" placeholder="Nombre y teléfono"><span class="msg">Campo obligatorio</span></label>
+        <label class="campo">Género<select name="genero"></select><span class="msg">Seleccione una opción</span></label>
+      </div>
+      <div class="fila">
+        <label class="campo">Cargo<select name="cargo"></select><span class="msg">Seleccione un cargo</span></label>
+        <label class="campo">Contraseña inicial<input type="password" name="clave" autocomplete="new-password"><span class="msg">Mínimo 8 caracteres, con letras y números</span></label>
+      </div>
+      <p class="recuadro" id="descripcion-cargo"></p>
+      <p class="error-login" id="error-nuevo" role="alert" hidden></p>
+      <div class="botones">
+        <button class="boton" type="button" data-cerrar>Cancelar</button>
+        <button class="boton primario" type="submit">Registrar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-solicitud" aria-labelledby="t-solicitud">
+    <form id="form-solicitud" novalidate>
+      <h2 id="t-solicitud">Solicitar cambio de mis datos</h2>
+      <p class="suave" style="margin-bottom:14px">Un administrador o Recursos Humanos debe aprobarlo antes de que cambie.</p>
+      <label class="campo">Dato a cambiar
+        <select name="campo">
+          <option value="nombres">Nombres</option><option value="apellidos">Apellidos</option>
+          <option value="genero">Género</option><option value="rut">RUT</option>
+        </select>
+      </label>
+      <div id="caja-nuevo"></div>
+      <label class="campo">Motivo<input type="text" name="motivo" maxlength="200"><span class="msg">Indique el motivo (3 a 200 caracteres)</span></label>
+      <p class="error-login" id="error-solicitud" role="alert" hidden></p>
+      <div class="botones">
+        <button class="boton" type="button" data-cerrar>Cancelar</button>
+        <button class="boton primario" type="submit">Enviar solicitud</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/validacion.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/pantalla.js"></script>
+  <script src="js/personal.js"></script>
+</body>
+</html>

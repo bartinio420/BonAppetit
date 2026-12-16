@@ -1,28 +1,37 @@
-barraLateral([['recomendador.html', 'Recomendador'], ['calificar.html', 'Calificar platos'], ['perfil.html', 'Mi perfil']]);
-const form = document.getElementById('form-filtros');
-const lista = document.getElementById('lista');
+// Platos para ti: las recomendaciones del cliente, con filtro por tipo de plato.
+class PantallaRecomendador extends PantallaConSesion {
+  constructor() {
+    super('reco');
+    this.lista = this.porId('lista');
+    this.filtros = this.porId('filtros');
+    this.filtros.onclick = (e) => {
+      const b = e.target.closest('[data-categoria]');
+      if (b) this.elegirCategoria(b);
+    };
+    this.recomendar('');
+  }
 
-async function recomendar() {
-  mostrarError('error-reco', '');
-  try {
-    const { recomendaciones } = await api('recomendar', { categoria: form.categoria.value });
-    lista.replaceChildren();
-    if (!recomendaciones.length) {
-      lista.append(el('p', { class: 'vacio', texto: 'No hay platos que cumplan con tu perfil. Revisa tus preferencias o prueba otro tipo de plato.' }));
-    }
-    recomendaciones.forEach((r, i) => {
-      lista.append(el('article', { class: 'recomendado' + (i === 0 ? ' primero' : '') },
-        el('span', { class: 'etiqueta', texto: r.categoria }),
-        el('h3', { texto: r.nombre }),
-        el('p', { texto: r.descripcion }),
-        el('span', { class: 'precio', texto: pesos(r.precio) }),
-        ...r.motivos.map((m) => el('span', { class: 'etiqueta gris', texto: m })),
-        el('p', { class: 'puntaje', texto: `Afinidad ${r.puntaje}%` })));
+  elegirCategoria(boton) {
+    this.filtros.querySelectorAll('.filtro').forEach((b) => {
+      b.classList.toggle('activo', b === boton);
+      b.setAttribute('aria-pressed', String(b === boton));
     });
-  } catch (err) {
-    mostrarError('error-reco', err.message);
+    this.recomendar(boton.dataset.categoria);
+  }
+
+  async recomendar(categoria) {
+    await this.intentar(async () => {
+      const { recomendaciones } = await this.api.pedir('recomendar', { categoria });
+      this.lista.replaceChildren(...(recomendaciones.length ? recomendaciones.map((r) => this.tarjeta(r))
+        : [el('p', { class: 'vacio', texto: 'No hay platos que cumplan con tu perfil. Revisa tus preferencias o prueba otro tipo de plato.' })]));
+      if (recomendaciones.length) this.lista.firstElementChild.classList.add('primero');
+    });
+  }
+
+  tarjeta(r) {
+    return new VistaPlato(r).tarjeta(el('div', {}, ...r.motivos.map((m) => el('span', { class: 'etiqueta gris', texto: m }))),
+      el('p', { class: 'puntaje', texto: `Afinidad ${r.puntaje}%` }));
   }
 }
 
-form.addEventListener('submit', (e) => { e.preventDefault(); recomendar(); });
-recomendar();
+new PantallaRecomendador();

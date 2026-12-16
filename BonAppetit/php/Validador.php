@@ -29,10 +29,30 @@ final class Validador
         return strlen($clave) >= 8 && preg_match('/[A-Za-z]/', $clave) && preg_match('/\d/', $clave);
     }
 
-    public static function nombre(string $nombre): bool
+    public const GENEROS = ['Femenino', 'Masculino', 'Otro', 'Prefiero no decirlo'];
+
+    public static function nombre(string $nombre, int $maximo = 80): bool
     {
         $largo = mb_strlen(trim($nombre));
-        return $largo >= 2 && $largo <= 80;
+        return $largo >= 2 && $largo <= $maximo;
+    }
+
+    /** Entre 9 y 11 digitos (ej. +56 9 1234 5678); los espacios y el + son opcionales. */
+    public static function telefono(string $telefono): bool
+    {
+        $digitos = strlen(preg_replace('/\D/', '', $telefono));
+        return preg_match('/^\+?[\d\s]+$/', $telefono) && $digitos >= 9 && $digitos <= 11;
+    }
+
+    /** Fecha AAAA-MM-DD real, no futura y de una persona de al menos 18 anios. */
+    public static function fechaNacimiento(string $fecha): bool
+    {
+        $d = DateTimeImmutable::createFromFormat('!Y-m-d', $fecha);
+        if (!$d || $d->format('Y-m-d') !== $fecha) {
+            return false;
+        }
+        $edad = $d->diff(new DateTimeImmutable('today'));
+        return !$edad->invert && $edad->y >= 18 && $edad->y <= 100;
     }
 
     /** RUT siempre se guarda como 12345678-K (sin puntos, K mayuscula). */

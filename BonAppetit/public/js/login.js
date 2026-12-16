@@ -1,20 +1,22 @@
-const form = document.getElementById('form-login');
-
-const aviso = sessionStorage.getItem('aviso');  // p. ej. "Su sesión se cerró por inactividad"
-if (aviso) { mostrarError('error-login', aviso); sessionStorage.removeItem('aviso'); }
-
-form.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const usuario = form.usuario.value.trim(), clave = form.clave.value;
-  form.querySelectorAll('.campo').forEach((c) => c.classList.toggle('error', false));
-  if (!usuario || !clave) {
-    [form.usuario, form.clave].forEach((c) => marcar(c, c.value.trim() !== ''));
-    return mostrarError('error-login', 'Debe rellenar todos los campos');  // sin llamar al servidor
+// Inicio de sesion.
+class PantallaLogin extends Pantalla {
+  constructor() {
+    super('login');
+    this.formulario = new Formulario('form-login', () => this.enviar());
+    const aviso = sessionStorage.getItem('aviso');  // p. ej. "Su sesión se cerró por inactividad"
+    if (aviso) { this.error(aviso); sessionStorage.removeItem('aviso'); }
   }
-  try {
-    const { usuario: u } = await api('login', { usuario, clave });
-    location.href = u.rol === 'Personal' ? 'admin.html' : 'recomendador.html';
-  } catch (err) {
-    mostrarError('error-login', err.message);
+
+  async enviar() {
+    const obligatorio = Validador.obligatorio();
+    if (!this.formulario.validar({ usuario: obligatorio, clave: obligatorio })) {
+      return this.error('Debe rellenar todos los campos');  // sin llamar al servidor
+    }
+    await this.intentar(async () => {
+      const { usuario } = await this.api.pedir('login', { usuario: this.formulario.texto('usuario'), clave: this.formulario.campo('clave').value });
+      location.href = usuario.pagina;  // la pagina de inicio la decide cada tipo de usuario en el servidor
+    });
   }
-});
+}
+
+new PantallaLogin();

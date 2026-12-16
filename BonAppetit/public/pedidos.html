@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bon Appetit - Pedidos</title>
+  <link rel="icon" href="img/icono.png">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="fondo-chef">
+  <div class="principal">
+    <header class="barra"><div><h1>Pedidos</h1>
+      <p class="suave" id="subtitulo">Preparación → Cocinando → Listo</p></div></header>
+    <main>
+      <p class="error-login" id="error-pedidos" role="alert" hidden></p>
+      <p class="error-login ok" id="aviso-pedidos" role="status" hidden></p>
+
+      <div class="acciones-pedidos">
+        <button type="button" class="boton primario" id="abrir-form" hidden>+ Nuevo pedido</button>
+        <button type="button" class="boton texto volver" id="volver" hidden>← Volver</button>
+      </div>
+
+      <form class="panel" id="form-pedido" novalidate hidden>
+        <h2>Nuevo pedido</h2>
+        <label class="campo">Código del cliente
+          <input type="number" name="clienteId" min="1" step="1" inputmode="numeric" autocomplete="off">
+          <span class="msg">Ingrese el código que aparece en la cuenta del cliente</span>
+        </label>
+        <div class="lineas-pedido" id="lineas" role="group" aria-label="Platos y cantidades"></div>
+        <button class="boton primario ancho" type="submit">Crear pedido</button>
+      </form>
+
+      <div class="flujo" id="flujo"></div>
+    </main>
+  </div>
+  <script src="js/validacion.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/pantalla.js"></script>
+  <script src="js/pedidos.js"></script>
+</body>
+</html>

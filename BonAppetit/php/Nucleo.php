@@ -1,5 +1,5 @@
 <?php
-// Puente hacia el programa C++: le manda un comando con JSON por stdin y lee el JSON de respuesta por stdout.
+// Puente hacia el programa C++ (solo el recomendador): le manda un comando con JSON por stdin y lee el JSON de respuesta por stdout.
 final class Nucleo
 {
     public function __construct(private string $exe, private array $bd) {}
@@ -19,16 +19,20 @@ final class Nucleo
         if (!is_resource($proceso)) {
             throw new RuntimeException('No se pudo ejecutar el programa C++');
         }
-        fwrite($pipes[0], json_encode($datos, JSON_UNESCAPED_UNICODE));
+        fwrite($pipes[0], json_encode($datos ?: new stdClass, JSON_UNESCAPED_UNICODE));  // [] vacio seria un arreglo, el C++ espera objeto
         fclose($pipes[0]);
         $salida = stream_get_contents($pipes[1]);
         fclose($pipes[1]);
         fclose($pipes[2]);
-        proc_close($proceso);  // el codigo de salida va tambien dentro del JSON ("ok")
+        proc_close($proceso);  // el resultado va dentro del JSON ("ok")
 
         $respuesta = json_decode($salida, true);
         if (!is_array($respuesta)) {
             throw new RuntimeException('Respuesta invalida del programa C++');
+        }
+        if (!$respuesta['ok']) {
+            // Un 500 es una falla interna del C++ (p. ej. SQL): va al log y el usuario ve el mensaje generico.
+            throw $respuesta['codigo'] < 500 ? new ErrorApi($respuesta['error'], $respuesta['codigo']) : new RuntimeException($respuesta['error']);
         }
         return $respuesta;
     }

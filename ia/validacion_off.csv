@@ -1,0 +1,29 @@
+grupo,alergeno,declarados,detectados,falsos_negativos,recall,marcados_de_mas
+es (Chile/Espana),altramuz,8,5,3,0.625,136
+es (Chile/Espana),apio,156,121,35,0.7756,705
+es (Chile/Espana),crustaceos,90,72,18,0.8,574
+es (Chile/Espana),frutos_secos,690,592,98,0.858,2977
+es (Chile/Espana),gluten,1464,1437,27,0.9816,10419
+es (Chile/Espana),huevo,491,400,91,0.8147,3588
+es (Chile/Espana),leche,1821,1699,122,0.933,10129
+es (Chile/Espana),mani,206,123,83,0.5971,1238
+es (Chile/Espana),moluscos,97,61,36,0.6289,597
+es (Chile/Espana),mostaza,92,69,23,0.75,1266
+es (Chile/Espana),pescado,284,234,50,0.8239,1486
+es (Chile/Espana),sesamo,249,180,69,0.7229,1470
+es (Chile/Espana),soya,1215,1117,98,0.9193,6491
+es (Chile/Espana),sulfitos,417,394,23,0.9448,26907
+en (EEUU/Reino Unido),altramuz,12,10,2,0.8333,177
+en (EEUU/Reino Unido),apio,3828,3669,159,0.9585,12439
+en (EEUU/Reino Unido),crustaceos,1252,1243,9,0.9928,3185
+en (EEUU/Reino Unido),frutos_secos,9265,8992,273,0.9705,30171
+en (EEUU/Reino Unido),gluten,29828,29615,213,0.9929,164007
+en (EEUU/Reino Unido),huevo,9828,9425,403,0.959,38594
+en (EEUU/Reino Unido),leche,43128,42537,591,0.9863,144062
+en (EEUU/Reino Unido),mani,5460,5331,129,0.9764,18253
+en (EEUU/Reino Unido),moluscos,313,300,13,0.9585,1250
+en (EEUU/Reino Unido),mostaza,1793,1686,107,0.9403,13131
+en (EEUU/Reino Unido),pescado,1335,1306,29,0.9783,10340
+en (EEUU/Reino Unido),sesamo,2580,2475,105,0.9593,12087
+en (EEUU/Reino Unido),soya,14894,14670,224,0.985,119589
+en (EEUU/Reino Unido),sulfitos,1835,1785,50,0.9728,100785
