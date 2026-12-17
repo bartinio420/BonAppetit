@@ -8,7 +8,7 @@ public/  una página HTML y una clase JavaScript por pantalla, css/estilos.css (
          js/pantalla.js (Pantalla, PantallaConSesion, BarraLateral, VistaPlato), js/api.js (Api), js/validacion.js (Validador, Formulario)
 php/     Aplicacion (crea los objetos y elige el controlador), Sesion, Autorizacion (quien puede hacer que), Validador, Bd (PDO),
          Nucleo (puente a C++), autocarga.php (una clase por archivo), Instalador + esquema.sql/datos.sql/carta.sql
-         controladores/  uno por tema: Sesion, Perfil, Carta, Pedidos, Valoraciones, Recomendador, Cocina, Personal, Solicitudes,
+         controladores/  uno por tema: Sesion, Perfil, Carta, Pedidos, Valoraciones, Recomendador, Cocina, Menu, Personal, Solicitudes,
                          Auditoria, Exportar
          modelo/         los objetos del negocio con sus reglas: Usuario (Cliente, Personal), Cargo (7 subclases), Plato, Pedido,
                          Valoracion, Preferencias, Funcionario, SolicitudCambio...
@@ -65,5 +65,7 @@ alérgenos con el aviso «sin confirmar por Cocina» y el recomendador no ofrece
 
 `pedidos.html` (todos los roles ven el flujo Preparación → Cocinando → Listo). El cliente ve su **código** en la barra lateral y el personal
 (menos Cocina) lo escribe al crear el pedido; solo Cocina avanza cada pedido; el cliente solo ve los pedidos con su código y
-califica los platos de pedidos Listo. `admin.html` (Administrador) exporta pedidos, calificaciones, personal y platos a Excel o PDF.
+califica los platos de pedidos Listo. `admin.html` (Administrador) exporta pedidos, calificaciones, personal y platos a Excel o PDF,
+y administra el menú: crear, editar y dar de baja platos (`ControladorMenu`). Dar de baja no borra el plato. Si cambia su nombre, descripción o
+marcas, Cocina debe validarlo otra vez. La foto de un plato nuevo se copia a mano en `public/img/platos/<id>.jpg`.
 Tras actualizar hay que repetir `php php/instalar.php` (agrega `pedidos.cliente_id`).

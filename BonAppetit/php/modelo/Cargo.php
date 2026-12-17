@@ -8,6 +8,7 @@ abstract class Cargo
     public function puedeVerAuditoria(): bool { return false; }
     public function puedeExportar(): bool { return false; }
     public function puedeEntrenar(): bool { return false; }          // reentrenar el modelo de IA
+    public function puedeAdministrarMenu(): bool { return false; }   // crear, editar y dar de baja platos
     public function puedeValidarAlergenos(): bool { return false; }  // solo cocina valida los alergenos
     public function puedeCrearPedidos(): bool { return true; }       // todos menos cocina
     public function puedeAvanzarPedidos(): bool { return false; }    // solo cocina
@@ -47,6 +48,7 @@ final class Administrador extends Cargo
     public function puedeVerAuditoria(): bool { return true; }
     public function puedeExportar(): bool { return true; }
     public function puedeEntrenar(): bool { return true; }
+    public function puedeAdministrarMenu(): bool { return true; }
 }
 
 final class RecursosHumanos extends Cargo

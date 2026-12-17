@@ -31,7 +31,7 @@ Navegador ──JSON──> public/api.php ──> Aplicacion ──> Controlado
 | `php/Instalador.php` + `instalar.php` | Crea BD, tablas, datos de ejemplo, usuarios de prueba (se puede repetir) |
 | `php/modelo/*` | Los objetos del negocio, con sus datos y sus reglas (ver sección 4) |
 | `php/repositorios/*` | Todo el SQL, uno por entidad: reciben y devuelven objetos del modelo. Base: `Repositorio` (transacciones) |
-| `php/controladores/*` | Sesión, Perfil, Valoraciones, Recomendador, Personal, Solicitudes, Auditoría, Cocina, Pedidos, Exportar, Carta |
+| `php/controladores/*` | Sesión, Perfil, Valoraciones, Recomendador, Personal, Solicitudes, Auditoría, Cocina, Menú (platos), Pedidos, Exportar, Carta |
 | `php/probar.php` | Comprueba las reglas del modelo sin base de datos: `php php/probar.php` |
 
 ## 3. Recorrido de una petición
@@ -48,7 +48,7 @@ Navegador ──JSON──> public/api.php ──> Aplicacion ──> Controlado
 
 Los diagramas de secuencia muestran este recorrido, objeto por objeto, para cada acción.
 
-Acciones (27): `GET alergenos, sesion, perfil, menu, yo, personal, solicitudes, cocina, auditoria, pedidos, platos-pedido, exportar, carta` ·
+Acciones (30): `GET alergenos, sesion, perfil, menu, yo, personal, solicitudes, cocina, auditoria, pedidos, platos-pedido, platos, exportar, carta` ·
 `POST registro, login, logout, perfil, valorar, recomendar, entrenar, personal, personal-estado, solicitud, solicitud-resolver, cocina-validar, pedido, pedido-avanzar`.
 
 ## 4. Conceptos de PHP / POO que usa (para decir en la exposición)

@@ -59,6 +59,7 @@ final class Aplicacion
         $valoraciones = new ControladorValoraciones($repoValoraciones);
         $recomendador = new ControladorRecomendador($nucleo, $autorizacion);
         $cocina = new ControladorCocina($repoPlatos, $repoAlergenos, $repoAuditoria, $autorizacion);
+        $menu = new ControladorMenu($repoPlatos, $repoAuditoria, $autorizacion);
         $personal = new ControladorPersonal($repoFuncionarios, $repoAuditoria, $autorizacion);
         $solicitudes = new ControladorSolicitudes($repoSolicitudes, $repoFuncionarios, $repoAuditoria, $autorizacion);
         $auditoria = new ControladorAuditoria($repoAuditoria, $autorizacion);
@@ -81,6 +82,9 @@ final class Aplicacion
             'POST valorar'    => $valoraciones->valorar($sesion->exigir(), $datos) ?? ['mensaje' => 'Gracias por tu opinión'],
             'POST recomendar' => ['recomendaciones' => $recomendador->recomendar($sesion->exigir(), $datos)],
             'POST entrenar'   => ['entrenamiento' => $recomendador->entrenar($sesion->exigir('Personal'))],
+            'GET platos'        => $menu->listar($sesion->exigir('Personal')),
+            'POST plato'        => ['mensaje' => $menu->guardar($sesion->exigir('Personal'), $datos)],
+            'POST plato-estado' => $menu->cambiarEstado($sesion->exigir('Personal'), $datos) ?? ['mensaje' => 'Menú actualizado'],
             'GET cocina'          => $cocina->listar($sesion->exigir('Personal')),
             'POST cocina-validar' => $cocina->validar($sesion->exigir('Personal'), $datos) ?? ['mensaje' => 'Alérgenos validados'],
             'GET yo'               => $personal->yo($sesion->exigir('Personal')),

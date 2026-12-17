@@ -10,7 +10,7 @@
 <body class="fondo-beige">
   <div class="principal">
     <header class="barra"><div><h1>Administración</h1>
-      <p class="suave">Reentrena la IA y exporta los datos del negocio.</p></div></header>
+      <p class="suave">Reentrena la IA, exporta los datos y administra los platos del menú.</p></div></header>
     <main>
       <div class="panel" style="max-width:560px">
         <button class="boton primario" id="entrenar" type="button">Entrenar modelo</button>
@@ -27,13 +27,48 @@
         </div>
         <p class="error-login" id="error-exportar" role="alert" hidden></p>
       </div>
-      <h2 style="margin-top:28px">Platos</h2>
-      <div class="panel sin-relleno">
-        <table class="tabla"><thead id="platos-cab"></thead><tbody id="platos-cuerpo"></tbody></table>
-      </div>
+      <div class="barra" style="margin-top:28px"><div><h2>Platos del menú</h2>
+        <p class="suave" id="resumen-platos">&nbsp;</p></div>
+        <button class="boton primario" id="nuevo-plato" type="button">Nuevo plato</button></div>
       <p class="error-login" id="error-platos" role="alert" hidden></p>
+      <p class="error-login ok" id="aviso-platos" role="status" hidden></p>
+      <div class="panel sin-relleno">
+        <table class="tabla">
+          <thead><tr><th scope="col">Plato</th><th scope="col">Precio</th><th scope="col">Locales</th><th scope="col">Estado</th><th scope="col"><span class="solo-lector">Acciones</span></th></tr></thead>
+          <tbody id="platos-cuerpo"></tbody>
+        </table>
+      </div>
     </main>
   </div>
+  <dialog id="dlg-plato" aria-labelledby="titulo-plato">
+    <form id="form-plato" novalidate>
+      <h2 id="titulo-plato"></h2>
+      <p class="recuadro" style="margin-bottom:14px">El plato se recomienda solo después de que Cocina valide sus alérgenos. Si cambia el nombre, la descripción o estas marcas, Cocina debe validarlo otra vez.</p>
+      <label class="campo">Nombre<input type="text" name="nombre" maxlength="60" autocomplete="off"><span class="msg">Ingrese el nombre (2 a 60 caracteres)</span></label>
+      <label class="campo">Descripción (opcional)<input type="text" name="descripcion" maxlength="120" autocomplete="off"><span class="msg">Máximo 120 caracteres</span></label>
+      <div class="fila">
+        <label class="campo">Categoría<select name="categoria"></select><span class="msg">Seleccione una categoría</span></label>
+        <label class="campo">Precio en pesos<input type="number" name="precio" min="1" max="1000000" step="1" inputmode="numeric"><span class="msg">Precio no válido</span></label>
+      </div>
+      <fieldset class="campo-grupo">
+        <legend>Características</legend>
+        <label class="check"><input type="checkbox" name="vegetariano"> Vegetariano</label>
+        <label class="check"><input type="checkbox" name="sinGluten"> Sin gluten</label>
+      </fieldset>
+      <fieldset class="campo-grupo" id="grupo-locales">
+        <legend>Se ofrece en</legend>
+        <div class="rejilla-checks" id="locales-plato"></div>
+        <span class="msg">Elija al menos un local</span>
+      </fieldset>
+      <p class="error-login" id="error-plato" role="alert" hidden></p>
+      <div class="botones">
+        <button class="boton" type="button" id="cancelar-plato">Cancelar</button>
+        <button class="boton primario" type="submit">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/validacion.js"></script>
   <script src="js/api.js"></script>
   <script src="js/pantalla.js"></script>
   <script src="js/admin.js"></script>

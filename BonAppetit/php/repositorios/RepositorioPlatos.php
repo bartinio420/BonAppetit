@@ -48,8 +48,59 @@ final class RepositorioPlatos extends Repositorio
             foreach ($p->alergenos() as $alergenoId) {
                 $ins->execute([$p->id, $alergenoId]);
             }
-            $this->bd->prepare('UPDATE platos SET validado_por = ?, validado_en = NOW() WHERE id = ?')->execute([$p->validadoPor(), $p->id]);
+            // Un plato con gluten no puede quedar marcado "sin gluten", aunque el Administrador lo haya puesto asi.
+            $this->bd->prepare("UPDATE platos SET validado_por = ?, validado_en = NOW(), sin_gluten = sin_gluten AND NOT EXISTS
+                                (SELECT 1 FROM plato_alergenos pa JOIN alergenos a ON a.id = pa.alergeno_id WHERE pa.plato_id = platos.id AND a.nombre = 'Gluten')
+                                WHERE id = ?")->execute([$p->validadoPor(), $p->id]);
         });
+    }
+
+    /** Si otro plato de la misma categoria ya usa ese nombre. */
+    public function repetido(Plato $p): bool
+    {
+        $q = $this->bd->prepare('SELECT 1 FROM platos WHERE nombre = ? AND categoria = ? AND id <> ?');
+        $q->execute([$p->nombre, $p->categoria, $p->id]);
+        return (bool) $q->fetch();
+    }
+
+    /** Crea el plato (id 0) o guarda sus cambios, y reemplaza los locales donde se ofrece: todo o nada. @param int[] $locales */
+    public function guardar(Plato $p, array $locales): void
+    {
+        $this->transaccion(function () use ($p, $locales) {
+            $datos = [$p->nombre, $p->descripcion, $p->categoria, $p->precio, (int) $p->vegetariano, (int) $p->sinGluten];
+            if ($p->id) {
+                // MySQL asigna de izquierda a derecha: validado_en ya ve el validado_por nuevo.
+                $this->bd->prepare('UPDATE platos SET nombre = ?, descripcion = ?, categoria = ?, precio = ?, vegetariano = ?, sin_gluten = ?,
+                                    validado_por = ?, validado_en = IF(validado_por IS NULL, NULL, validado_en) WHERE id = ?')
+                    ->execute([...$datos, $p->validadoPor(), $p->id]);
+                $this->bd->prepare('DELETE FROM plato_locales WHERE plato_id = ?')->execute([$p->id]);
+            } else {
+                $this->bd->prepare('INSERT INTO platos (nombre, descripcion, categoria, precio, vegetariano, sin_gluten) VALUES (?, ?, ?, ?, ?, ?)')
+                    ->execute($datos);
+            }
+            $id = $p->id ?: (int) $this->bd->lastInsertId();
+            $ins = $this->bd->prepare('INSERT INTO plato_locales (plato_id, local_id) VALUES (?, ?)');
+            foreach ($locales as $localId) {
+                $ins->execute([$id, $localId]);
+            }
+        });
+    }
+
+    public function guardarDisponible(int $id, bool $disponible): void
+    {
+        $this->bd->prepare('UPDATE platos SET disponible = ? WHERE id = ?')->execute([(int) $disponible, $id]);
+    }
+
+    /** Los locales del negocio: [['id' => 1, 'nombre' => ...], ...]. */
+    public function locales(): array
+    {
+        return $this->bd->query('SELECT id, nombre FROM locales ORDER BY id')->fetchAll();
+    }
+
+    /** Locales donde se ofrece cada plato. @return array<int, int[]> */
+    public function localesPorPlato(): array
+    {
+        return $this->bd->query('SELECT plato_id, local_id FROM plato_locales ORDER BY local_id')->fetchAll(PDO::FETCH_GROUP | PDO::FETCH_COLUMN);
     }
 
     public static function armar(array $f): Plato

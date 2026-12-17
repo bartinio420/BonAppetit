@@ -41,6 +41,15 @@ $plato->validar([2, 3], new Personal(9, '', 'Coci', null, new Cocina));
 $comprobar('validar guarda los alergenos y al validador', $plato->alergenos() === [2, 3] && $plato->validadoPor() === 9);
 $comprobar('la carta muestra los alergenos confirmados', $plato->enCarta()['alergenos'] === [2, 3] && $plato->enCarta()['validado'] === true);
 
+// Menu: editar la receta obliga a Cocina a validar otra vez; cambiar el precio o la categoria, no
+$comprobar('cambiar el precio conserva la validacion', $plato->editar('Lomo', '', 'Fondo', 9500, false, true)->validadoPor() === 9);
+$comprobar('cambiar la receta quita la validacion', $plato->editar('Lomo', 'con mani', 'Fondo', 9000, false, true)->validadoPor() === null
+    && $plato->editar('Lomo', '', 'Fondo', 9000, true, true)->validadoPor() === null);
+$comprobar('editar conserva los alergenos', $plato->editar('Lomo', 'con mani', 'Fondo', 9000, false, true)->alergenos() === [2, 3]);
+$comprobar('un plato nuevo parte sin validar', Plato::nuevo('Sopa', '', 'Entrada', 3000, true, true)->validadoPor() === null);
+$comprobar('solo el Administrador modifica el menu', array_map(fn(Cargo $c) => $c->nombre(),
+    array_values(array_filter(Cargo::todos(), fn(Cargo $c) => $c->puedeAdministrarMenu()))) === ['Administrador']);
+
 // Valoracion
 $valoracion = new Valoracion(4, $plato);
 $comprobar('la nota va de 1 a 5', $error(fn() => $valoracion->calificar(0, '')) === 400 && $error(fn() => $valoracion->calificar(6, '')) === 400);

@@ -40,6 +40,12 @@ final class Autorizacion
         return $u->cargo()?->puedeEntrenar() ? $u : throw new ErrorApi('Solo el Administrador puede entrenar el modelo', 403);
     }
 
+    public function menu(int $uid): Usuario
+    {
+        $u = $this->activo($uid);
+        return $u->cargo()?->puedeAdministrarMenu() ? $u : throw new ErrorApi('Solo el Administrador puede modificar el menú', 403);
+    }
+
     public function cocina(int $uid): Usuario
     {
         $u = $this->activo($uid);
