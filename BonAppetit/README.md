@@ -13,12 +13,13 @@ php/     Aplicacion (crea los objetos y elige el controlador), Sesion, Autorizac
          modelo/         los objetos del negocio con sus reglas: Usuario (Cliente, Personal), Cargo (7 subclases), Plato, Pedido,
                          Valoracion, Preferencias, Funcionario, SolicitudCambio...
          repositorios/   todo el SQL: reciben y devuelven objetos del modelo
-src/     C++ del recomendador: Programa (main.cpp), ControladorRecomendador, Recomendador (filtro duro), ModeloIA (orden entrenable)
+src/     C++ del recomendador: Programa (main.cpp), ControladorRecomendador, Recomendador (filtro duro), ModeloIA (orden entrenable),
+         ModeloBPR (afinidad con el modelo entrenado en ia/)
          y la lectura del menú, perfiles y valoraciones
 ```
 
 PHP hace todo: login, sesión, cuentas, alergias, calificaciones, personal, cocina, pedidos y la instalación de la base.
-El C++ (`BonAppetit.exe recomendar|entrenar`, JSON por stdin/stdout) solo genera y entrena las recomendaciones.
+El C++ (`BonAppetit.exe recomendar|entrenar|vectores`, JSON por stdin/stdout) solo genera y entrena las recomendaciones.
 
 ## Puesta en marcha (Windows)
 
@@ -33,7 +34,12 @@ Usuarios de prueba: `personal` / `personal123` (Administrador: entrena el modelo
 En una base ya creada basta repetir `php php/instalar.php`: agrega las tablas nuevas y las fichas de los usuarios de prueba.
 
 `php php/probar.php` comprueba las reglas de los objetos del modelo (no necesita la base de datos).
-Los diagramas están en `Diagramas/`: `BonAppetit_POO_v2.drawio` es el de clases de esta versión (8 hojas de clases y 3 de flujo).
+Los diagramas están en `Diagramas/`, en draw.io y en imagen:
+- Clases: `BonAppetit_POO_v2.drawio` (8 hojas de clases y 3 de flujo) y `Clases/`.
+- Secuencia: `Secuencia/` (34 diagramas).
+- Base de datos: `Base_de_Datos/` (entidad-relación y modelo relacional).
+
+El plan del proyecto es `PMP_Bon_Appetit_v3.docx`, en la raíz del repositorio.
 
 ## Administración de personal
 
@@ -52,7 +58,13 @@ Variables de conexión: `BONAPPETIT_BD_HOST`, `_PUERTO`, `_USUARIO`, `_CLAVE`, `
 1. **Filtro duro** (`Recomendador::cumple`, no lo salta el modelo): plato no disponible, **contiene un alérgeno del cliente**,
    **el cliente lo calificó con 1 o 2** (`Valoracion::RECHAZO_MAXIMO`), Cocina aún no lo validó, vegetariano / sin gluten / tipo.
 2. **Orden** (`ModeloIA`): puntaje 0–1 = pesos × (popularidad, calidad promedio, afinidad con lo que el cliente calificó,
-   sentimiento de los comentarios).
+   sentimiento de los comentarios). La **afinidad** la calcula `ModeloBPR`, el modelo entrenado en Python con las calificaciones de
+   Food.com (`../ia/modelo/`): reconoce los ingredientes del nombre y la descripción del plato con `diccionario_es.json` (español → inglés)
+   y compara el plato con los que el cliente calificó. Un plato sin ingredientes reconocibles queda neutro (0,5).
+
+Si el modelo no reconoce un plato nuevo, se agrega su ingrediente a `../ia/modelo/diccionario_es.json` (no hay que recompilar).
+Si faltan los archivos del modelo, el recomendador sigue funcionando con un parecido simple. `BONAPPETIT_MODELO` cambia la carpeta.
+`ia/comparar_cpp.py` muestra qué entendió el modelo de cada plato y comprueba que C++ da los mismos puntajes que Python.
 
 **Entrenar:** los clientes califican en `calificar.html` (tabla `valoraciones`); el Administrador pulsa *Entrenar modelo*
 (o `echo {} | BonAppetit.exe entrenar`). Ajusta los pesos por descenso de gradiente y aprende el vocabulario
