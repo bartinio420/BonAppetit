@@ -49,7 +49,7 @@ Navegador ──JSON──> public/api.php ──> Aplicacion ──> Controlado
 Los diagramas de secuencia muestran este recorrido, objeto por objeto, para cada acción.
 
 Acciones (30): `GET alergenos, sesion, perfil, menu, yo, personal, solicitudes, cocina, auditoria, pedidos, platos-pedido, platos, exportar, carta` ·
-`POST registro, login, logout, perfil, valorar, recomendar, entrenar, personal, personal-estado, solicitud, solicitud-resolver, cocina-validar, pedido, pedido-avanzar`.
+`POST registro, login, logout, perfil, valorar, recomendar, entrenar, personal, personal-estado, solicitud, solicitud-resolver, cocina-validar, pedido, pedido-avanzar, plato, plato-estado`.
 
 ## 4. Conceptos de PHP / POO que usa (para decir en la exposición)
 - **Tipos en todo**: las propiedades, los parámetros y lo que devuelve cada método llevan tipo; los archivos de entrada usan `declare(strict_types=1)`.
@@ -104,7 +104,7 @@ activar o desactivar, y pedir o resolver una solicitud.
 
 ## 8. Puente PHP → C++ (`Nucleo.php`)
 `proc_open([$exe, $comando], ...)` → escribe JSON en stdin → lee JSON de stdout → `json_decode`. Pasa credenciales de BD por variables de entorno
-(`BONAPPETIT_BD_*`). Comandos: `recomendar` y `entrenar`. Si el C++ responde `ok:false`, PHP lo convierte en `ErrorApi`
+(`BONAPPETIT_BD_*`). Comandos: `recomendar` y `entrenar` (y `vectores`, para comparar el modelo BPR con Python). Si el C++ responde `ok:false`, PHP lo convierte en `ErrorApi`
 (o, si fue una falla interna, en el mensaje genérico 500 y el detalle queda en el log).
 
 ## 9. Demo rápida (Windows)

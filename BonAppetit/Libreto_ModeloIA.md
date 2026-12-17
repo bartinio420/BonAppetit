@@ -39,13 +39,13 @@ Los `w` son los **pesos**. Lo que "aprende" el modelo son esos pesos y un vocabu
 |---|---|---|---|
 | **Popularidad** | Cuánto se pide | Veces pedido ÷ veces del plato más pedido | `senales` |
 | **Calidad** | Nota media de los clientes | Promedio de estrellas, con suavizado | `calidad` |
-| **Afinidad** | Qué tanto se parece a lo que **ese cliente** calificó bien | Promedio de sus notas en otros platos, ponderado por parecido | `senales` + `parecido` |
+| **Afinidad** | Qué tanto se parece a lo que **ese cliente** calificó bien | Modelo BPR entrenado con Food.com: compara los ingredientes del plato con los de los platos que calificó | `afinidadBpr` + `ModeloBPR` |
 | **Sentimiento** | Tono de los comentarios | Palabras buenas o malas, mezcladas con las estrellas | `sentimientoPlato` |
 
 **Detalles que conviene saber decir:**
 
 - **Calidad con suavizado.** Empieza con "dos votos de nota 3" (neutro). Así, un solo 5 no convierte un plato en estrella: con pocas opiniones, la nota se acerca a 3. Se pasa a escala 0–1 con `(promedio − 1) / 4`.
-- **Afinidad.** Es lo único personalizado. Si el cliente calificó bien una empanada, otro plato de la misma categoría, vegetariano y de precio parecido sube. El parecido (`parecido`) pesa: misma categoría 45 %, mismo vegetariano 20 %, mismo sin gluten 20 %, precio similar 15 %. Sin historial, vale 0,5 (neutro).
+- **Afinidad.** Es lo único personalizado. La calcula el modelo BPR, que entrenamos en Python con 1,1 millones de calificaciones de Food.com. `ModeloBPR` reconoce los ingredientes del plato, los convierte en un vector de 64 números y lo compara con el perfil del cliente, que es el promedio de los platos que calificó (los que no le gustaron restan). Como trae tanta experiencia, la afinidad pesa al menos 0,3 aunque tengamos pocas opiniones propias. Sin historial, vale 0,5 (neutro). Si faltaran los archivos del modelo, se usa un parecido simple (`parecido`): categoría, marcas y precio.
 - **Sentimiento.** Ver sección 4.
 
 ---
@@ -113,7 +113,7 @@ Luego se ordena de mayor a menor puntaje y se muestran.
 ## 8. Preguntas probables
 
 **¿Por qué no usaron una librería de IA?**
-Para que se pueda explicar entero: son ~300 líneas, sin dependencias, y cada número tiene un significado que podemos señalar.
+La suma de señales se puede explicar entera y cada peso tiene un significado. La afinidad sí viene de un modelo entrenado aparte (BPR, en Python); C++ solo lee su resultado, y comprobamos que da los mismos puntajes.
 
 **¿Por qué se excluye la propia valoración al entrenar?**
 Porque la nota es la respuesta correcta; si el modelo la viera al calcular las señales, aprendería a copiarla en vez de predecirla.

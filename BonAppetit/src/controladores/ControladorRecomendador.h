@@ -23,11 +23,22 @@ public:
                             RepositorioValoraciones& valoraciones, RepositorioPerfiles& perfiles,
                             RepositorioModelo& modelos);
 
+    // Carpeta con los archivos del modelo BPR. Devuelve false si faltan o estan danados.
+    bool cargarBpr(const std::string& carpeta) { return recomendador_.modelo().cargarBpr(carpeta); }
+
     ResultadoRecomendacion recomendar(const Preferencias& preferencias);
 
     // Recomienda para un cliente registrado: alergias y preferencias salen de su perfil;
     // los platos que califico <= 2 quedan excluidos.
     ResultadoRecomendacion recomendarPara(int usuarioId, const std::string& categoria);
+
+    // Que entendio el modelo BPR de cada plato de la carta y su vector (para compararlo con Python).
+    struct PlatoBpr {
+        std::string nombre;
+        ModeloBPR::Rasgos rasgos;
+        std::vector<double> vector;
+    };
+    std::vector<PlatoBpr> cartaSegunBpr();
 
     // Reentrena el modelo con todas las valoraciones y lo guarda en la base de datos.
     ModeloIA::Entrenamiento entrenar();

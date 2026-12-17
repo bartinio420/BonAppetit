@@ -17,6 +17,7 @@ g++ -std=c++17 -O2 -D_WIN32_WINNT=0x0A00 -I"%MYSQL_DIR%\include" ^
     src\datos\BaseDatos.cpp src\datos\RepositorioPlatos.cpp src\datos\RepositorioPedidos.cpp ^
     src\datos\RepositorioValoraciones.cpp src\datos\RepositorioPerfiles.cpp src\datos\RepositorioModelo.cpp ^
     src\servicio\Recomendador.cpp src\servicio\ModeloIA.cpp ^
+    src\servicio\ModeloBPR.cpp src\servicio\Texto.cpp ^
     src\controladores\ControladorRecomendador.cpp ^
     "%MYSQL_DIR%\lib\libmysql.dll" -o BonAppetit.exe -static ^
      || goto error

@@ -1,11 +1,11 @@
 ﻿#include "ModeloIA.h"
 
 #include <algorithm>
-#include <cctype>
 #include <cmath>
 #include <set>
 
 #include "../../libs/json.hpp"
+#include "Texto.h"
 
 namespace {
 double acotar(double x, double minimo, double maximo) { return std::max(minimo, std::min(maximo, x)); }
@@ -22,40 +22,11 @@ const std::map<std::string, double> VOCABULARIO_BASE = {
 const std::set<std::string> NEGACIONES = {"no", "nunca", "nada", "ni", "sin", "tampoco"};
 const std::set<std::string> RELLENO = {"con", "que", "muy", "del", "los", "las", "una", "por", "pero", "mas", "fue", "era"};
 
-// Letra base de una tilde UTF-8 de dos bytes (0xC3 xx): a-e-i-o-u-n en minuscula o mayuscula; 0 si no es una de ellas.
-char sinTilde(unsigned char segundo) {
-    switch (segundo) {
-        case 0xA1: case 0x81: return 'a';
-        case 0xA9: case 0x89: return 'e';
-        case 0xAD: case 0x8D: return 'i';
-        case 0xB3: case 0x93: return 'o';
-        case 0xBA: case 0x9A: case 0xBC: case 0x9C: return 'u';
-        case 0xB1: case 0x91: return 'n';
-        default: return 0;
-    }
-}
-
-// Minusculas ASCII sin tildes ("Pésimo" = "pesimo"). Una palabra a 1-2 posiciones despues de una negacion
+// Una palabra a 1-2 posiciones despues de una negacion
 // va con prefijo "!" ("no estaba rico" -> "!estaba", "!rico").
 // shortcut: la ventana de 2 palabras no corta en puntuacion; subir a analisis de frases si hace falta.
 std::vector<std::string> palabrasDe(const std::string& texto) {
-    std::vector<std::string> palabras;
-    std::string actual;
-    for (size_t i = 0; i < texto.size(); i++) {
-        unsigned char c = texto[i];
-        char base = 0;
-        if (c == 0xC3 && i + 1 < texto.size() && (base = sinTilde(texto[i + 1])) != 0) i++;
-        if (base) {
-            actual += base;
-        } else if (std::isalnum(c)) {
-            actual += static_cast<char>(std::tolower(c));
-        } else if (!actual.empty()) {
-            palabras.push_back(actual);
-            actual.clear();
-        }
-    }
-    if (!actual.empty()) palabras.push_back(actual);
-
+    std::vector<std::string> palabras = separarPalabras(texto);
     int negadas = 0;  // cuantas palabras mas siguen bajo una negacion
     for (auto& palabra : palabras) {
         bool esNegacion = NEGACIONES.count(palabra) > 0;
@@ -75,6 +46,7 @@ void ModeloIA::preparar(const std::vector<std::unique_ptr<Plato>>& menu,
     platos_.clear();
     porPlato_.clear();
     porUsuario_.clear();
+    vectores_.clear();
     valoraciones_ = valoraciones;
     vecesPedido_ = vecesPedido;
     masPedido_ = 0;
@@ -83,6 +55,10 @@ void ModeloIA::preparar(const std::vector<std::unique_ptr<Plato>>& menu,
     for (const auto& plato : menu) {
         platos_[plato->id()] = plato.get();
         precioMaximo_ = std::max(precioMaximo_, plato->precio());
+        const auto rasgos = bpr_.rasgos(*plato);
+        if (rasgos.ingredientes.empty()) continue;  // solo con etiquetas ("vegetariano") todo se pareceria a todo
+        auto vector = bpr_.vectorDe(rasgos);
+        if (!vector.empty()) vectores_[plato->id()] = std::move(vector);
     }
     for (const auto& par : vecesPedido) masPedido_ = std::max(masPedido_, par.second);
     for (int i = 0; i < static_cast<int>(valoraciones_.size()); i++) {
@@ -145,7 +121,46 @@ double ModeloIA::sentimientoPlato(int platoId, int ignorarValoracion) const {
     return n ? (suma / n + 1.0) / 2.0 : 0.5;
 }
 
-// Parecido entre dos platos de 0 a 1: misma categoria pesa mas que el resto.
+// Afinidad segun el modelo BPR. El perfil del cliente es el promedio de los vectores de los platos que opino, ponderado
+// por la nota (los que no le gustaron restan), y el puntaje de un plato es perfil . plato, igual que en ia/recomendar.py.
+// Ese puntaje no tiene escala fija: se lleva a 0-1 segun cuanto se aleja del promedio de los platos que aun no opino
+// (0.5 = como el promedio, o no hay con que calcularla), lo que conserva el orden del modelo.
+double ModeloIA::afinidadBpr(int usuarioId, const Plato& plato) const {
+    const double neutra = 0.5;
+    const auto vector = vectores_.find(plato.id());
+    const auto historial = porUsuario_.find(usuarioId);
+    if (vector == vectores_.end() || usuarioId == 0 || historial == porUsuario_.end()) return neutra;
+
+    std::vector<double> perfil(vector->second.size(), 0.0);
+    std::set<int> usados;
+    double peso = 0;
+    for (int i : historial->second) {
+        const Valoracion& v = valoraciones_[i];
+        const auto otro = vectores_.find(v.platoId);
+        const double opinion = (v.calificacion - 3) / 2.0;
+        if (v.platoId == plato.id() || otro == vectores_.end() || opinion == 0) continue;
+        for (size_t j = 0; j < perfil.size(); j++) perfil[j] += opinion * otro->second[j];
+        peso += std::abs(opinion);
+        usados.insert(v.platoId);
+    }
+    if (peso == 0) return neutra;
+    for (double& x : perfil) x /= peso;
+
+    double suma = 0, cuadrados = 0;
+    int n = 0;
+    for (const auto& par : vectores_) {
+        if (usados.count(par.first)) continue;
+        const double puntaje = ModeloBPR::producto(perfil, par.second);
+        suma += puntaje;
+        cuadrados += puntaje * puntaje;
+        n++;
+    }
+    const double media = suma / n, varianza = cuadrados / n - media * media;  // n >= 1: al menos el propio plato
+    if (varianza < 1e-9) return neutra;
+    return 1.0 / (1.0 + std::exp(-(ModeloBPR::producto(perfil, vector->second) - media) / std::sqrt(varianza)));
+}
+
+// Parecido simple entre dos platos, de 0 a 1 (respaldo: solo si faltan los archivos del BPR): misma categoria pesa mas que el resto.
 double ModeloIA::parecido(const Plato& a, const Plato& b) const {
     double p = 0;
     p += a.categoria() == b.categoria() ? 0.45 : 0;
@@ -166,7 +181,12 @@ ModeloIA::Senales ModeloIA::senales(int usuarioId, const Plato& plato, int ignor
     s.calidad = calidad(plato.id(), ignorarValoracion);
     s.sentimiento = sentimientoPlato(plato.id(), ignorarValoracion);
 
-    // Afinidad: promedio, ponderado por el parecido, de lo que el cliente opino de OTROS platos.
+    if (bpr_.listo()) {
+        s.afinidad = afinidadBpr(usuarioId, plato);
+        return s;
+    }
+
+    // Sin BPR: promedio, ponderado por el parecido, de lo que el cliente opino de OTROS platos.
     double suma = 0, peso = 0;
     auto historial = porUsuario_.find(usuarioId);
     if (usuarioId != 0 && historial != porUsuario_.end()) {
@@ -231,6 +251,8 @@ ModeloIA::Entrenamiento ModeloIA::entrenar() {
     resultado.errorAntes = resultado.errorDespues = errorMedio(ejemplos);
     if (resultado.ejemplos < MINIMO_EJEMPLOS) return resultado;
 
+    const double minimoAfinidad = bpr_.listo() ? AFINIDAD_MINIMA : 0.0;
+
     // Descenso de gradiente sobre el error cuadratico; los pesos no pueden ser negativos.
     // shortcut: sin validacion cruzada; con pocas valoraciones tiende a sobreajustar.
     const double tasa = 0.02;
@@ -242,7 +264,7 @@ ModeloIA::Entrenamiento ModeloIA::entrenar() {
             pesos_.sesgo -= tasa * error;
             pesos_.popularidad = std::max(0.0, pesos_.popularidad - tasa * error * s.popularidad);
             pesos_.calidad = std::max(0.0, pesos_.calidad - tasa * error * s.calidad);
-            pesos_.afinidad = std::max(0.0, pesos_.afinidad - tasa * error * s.afinidad);
+            pesos_.afinidad = std::max(minimoAfinidad, pesos_.afinidad - tasa * error * s.afinidad);
             pesos_.sentimiento = std::max(0.0, pesos_.sentimiento - tasa * error * s.sentimiento);
         }
     }
@@ -262,6 +284,13 @@ std::string ModeloIA::aJson() const {
     return j.dump();
 }
 
+// Sube el peso de la afinidad al minimo, descontando del sesgo lo que sumaria un plato neutro (0.5): su puntaje no cambia.
+void ModeloIA::asegurarAfinidad() {
+    if (!bpr_.listo() || pesos_.afinidad >= AFINIDAD_MINIMA) return;
+    pesos_.sesgo -= 0.5 * (AFINIDAD_MINIMA - pesos_.afinidad);
+    pesos_.afinidad = AFINIDAD_MINIMA;
+}
+
 void ModeloIA::desdeJson(const std::string& texto) {
     palabras_ = VOCABULARIO_BASE;
     if (texto.empty()) return;
@@ -273,6 +302,7 @@ void ModeloIA::desdeJson(const std::string& texto) {
     pesos_.calidad = p.value("calidad", pesos_.calidad);
     pesos_.afinidad = p.value("afinidad", pesos_.afinidad);
     pesos_.sentimiento = p.value("sentimiento", pesos_.sentimiento);
+    asegurarAfinidad();
     if (j.contains("palabras")) palabras_ = j["palabras"].get<std::map<std::string, double>>();
 }
 

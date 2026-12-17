@@ -4,7 +4,7 @@
 //
 // Capas:  formulario HTML/JS -> PHP -> este programa -> Controlador -> Recomendador/ModeloIA -> Repositorios -> MySQL
 //
-// Comandos: recomendar | entrenar
+// Comandos: recomendar | entrenar | vectores (que entendio el modelo BPR de cada plato; lo usa ia/comparar_cpp.py)
 
 #include <cstdlib>
 #include <iostream>
@@ -28,8 +28,11 @@ public:
         try {
             const json datos = leer(entrada);
             conectar();
+            const bool hayBpr = controlador_.cargarBpr(variable("BONAPPETIT_MODELO", "../ia/modelo"));
             if (comando == "recomendar") return recomendar(datos);
             if (comando == "entrenar") return entrenar();
+            if (comando == "vectores" && hayBpr) return vectores();
+            if (comando == "vectores") throw std::runtime_error("No se pudo leer el modelo BPR (carpeta ia/modelo)");
             throw std::invalid_argument("Comando desconocido: " + comando);
         } catch (const std::invalid_argument& e) {
             return error(400, e.what());
@@ -87,6 +90,14 @@ private:
                 {"ejemplos", e.ejemplos},
                 {"errorAntes", e.errorAntes},
                 {"errorDespues", e.errorDespues}};
+    }
+
+    json vectores() {
+        json carta = json::array();
+        for (const auto& p : controlador_.cartaSegunBpr())
+            carta.push_back({{"plato", p.nombre}, {"ingredientes", p.rasgos.ingredientes},
+                             {"etiquetas", p.rasgos.etiquetas}, {"vector", p.vector}});
+        return {{"ok", true}, {"carta", carta}};
     }
 
     static json platoJson(const Plato& p) {

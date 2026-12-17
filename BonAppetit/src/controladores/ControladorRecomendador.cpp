@@ -35,6 +35,16 @@ ResultadoRecomendacion ControladorRecomendador::recomendarPara(int usuarioId, co
     return recomendar(p);
 }
 
+std::vector<ControladorRecomendador::PlatoBpr> ControladorRecomendador::cartaSegunBpr() {
+    const ModeloBPR& bpr = recomendador_.modelo().bpr();
+    std::vector<PlatoBpr> carta;
+    for (const auto& plato : platos_.listar()) {
+        const auto rasgos = bpr.rasgos(*plato);
+        carta.push_back({plato->nombre(), rasgos, bpr.vectorDe(rasgos)});
+    }
+    return carta;
+}
+
 ModeloIA::Entrenamiento ControladorRecomendador::entrenar() {
     const auto menu = platos_.listar();
     ModeloIA& modelo = recomendador_.modelo();
