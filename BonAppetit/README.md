@@ -30,7 +30,7 @@ El C++ (`BonAppetit.exe recomendar|entrenar|vectores`, JSON por stdin/stdout) so
 4. Necesita PHP 8.1+ con `pdo_mysql`: `php -S localhost:8000 -t public` y abrir http://localhost:8000/login.html
 
 Usuarios de prueba: `personal` / `personal123` (Administrador: entrena el modelo en `admin.html` y administra el personal en
-`personal.html`), `cocina` / `cocina123` (Cocina), `rrhh` / `rrhh12345` (Garzón, aunque el usuario se llame así), `cliente` / `cliente123`.
+`personal.html`), `cocina` / `cocina123` (Cocina), `rrhh` / `rrhh12345` (Garzón, aunque el usuario se llame así), `caja` / `caja12345` (Cajero: `caja.html`), `cliente` / `cliente123`.
 En una base ya creada basta repetir `php php/instalar.php`: agrega las tablas nuevas y las fichas de los usuarios de prueba.
 
 `php php/probar.php` comprueba las reglas de los objetos del modelo (no necesita la base de datos).
@@ -77,7 +77,8 @@ alérgenos con el aviso «sin confirmar por Cocina» y el recomendador no ofrece
 
 `pedidos.html` (todos los roles ven el flujo Preparación → Cocinando → Listo). El cliente ve su **código** en la barra lateral y el personal
 (menos Cocina) lo escribe al crear el pedido; solo Cocina avanza cada pedido; el cliente solo ve los pedidos con su código y
-califica los platos de pedidos Listo. `admin.html` (Administrador) exporta pedidos, calificaciones, personal y platos a Excel o PDF,
+califica los platos de pedidos Listo. `caja.html` (Cajero y Administrador) cobra
+pedidos una sola vez cada uno, calcula el vuelto y muestra las ventas del día (`ControladorCaja`). `admin.html` (Administrador) exporta pedidos, calificaciones, personal y platos a Excel o PDF,
 y administra el menú: crear, editar y dar de baja platos (`ControladorMenu`). Dar de baja no borra el plato. Si cambia su nombre, descripción o
 marcas, Cocina debe validarlo otra vez. La foto de un plato nuevo se copia a mano en `public/img/platos/<id>.jpg`.
 Tras actualizar hay que repetir `php php/instalar.php` (agrega `pedidos.cliente_id`).

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bon Appetit - Caja</title>
+  <link rel="icon" href="img/icono.png">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="fondo-chef">
+  <div class="principal">
+    <header class="barra"><div><h1>Caja</h1>
+      <p class="suave" id="resumen">&nbsp;</p></div></header>
+    <main>
+      <p class="error-login" id="error-caja" role="alert" hidden></p>
+      <p class="recuadro aviso-cobro" id="aviso-caja" role="status" hidden></p>
+
+      <div class="dos-columnas">
+        <section class="panel">
+          <h2>Pedidos por cobrar</h2>
+          <div class="cuentas" id="cuentas"></div>
+        </section>
+        <section class="panel">
+          <h2 id="titulo-ventas">Mis ventas de hoy</h2>
+          <div id="totales"></div>
+          <h2 class="separado">Últimos cobros</h2>
+          <div id="cobros"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="dlg-cobro" aria-labelledby="titulo-cobro">
+    <form id="form-cobro" novalidate>
+      <h2 id="titulo-cobro"></h2>
+      <div id="detalle-cobro"></div>
+      <p class="total-pedido"><span>Total</span><strong id="total-cobro"></strong></p>
+      <label class="campo separado">Medio de pago<select name="medio"></select><span class="msg"></span></label>
+      <label class="campo" id="campo-recibido">Monto recibido
+        <input type="number" name="recibido" min="0" step="1" inputmode="numeric" autocomplete="off"><span class="msg"></span></label>
+      <p class="recuadro" id="vuelto" role="status"></p>
+      <p class="error-login" id="error-cobro" role="alert" hidden></p>
+      <div class="botones">
+        <button class="boton" type="button" id="cancelar-cobro">Cancelar</button>
+        <button class="boton primario" type="submit">Cobrar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/validacion.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/pantalla.js"></script>
+  <script src="js/caja.js"></script>
+</body>
+</html>

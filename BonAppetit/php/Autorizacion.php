@@ -58,6 +58,12 @@ final class Autorizacion
         return $u->cargo()?->puedeCrearPedidos() ? $u : throw new ErrorApi('No tiene permiso para crear pedidos', 403);
     }
 
+    public function caja(int $uid): Usuario
+    {
+        $u = $this->activo($uid);
+        return $u->cargo()?->puedeCobrar() ? $u : throw new ErrorApi('Solo el Cajero puede cobrar los pedidos', 403);
+    }
+
     public function avance(int $uid): Usuario
     {
         $u = $this->activo($uid);

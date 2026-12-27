@@ -7,6 +7,7 @@ final class Instalador
         ['personal', 'personal123', 'Administrador Bon Appetit', 'Personal', ['Administrador', 'Bon Appetit', '11111111-1', 'Administrador']],
         ['rrhh', 'rrhh12345', 'Personal de sala', 'Personal', ['Personal', 'de sala', '22222222-2', 'Garzón']],
         ['cocina', 'cocina123', 'Encargado de Cocina', 'Personal', ['Encargado', 'de Cocina', '33333333-3', 'Cocina']],
+        ['caja', 'caja12345', 'Cajero de prueba', 'Personal', ['Cajero', 'de prueba', '55555555-5', 'Cajero']],
         ['cliente', 'cliente123', 'Cliente de prueba', 'Cliente', null],
     ];
 

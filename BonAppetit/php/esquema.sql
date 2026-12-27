@@ -137,3 +137,14 @@ CREATE TABLE IF NOT EXISTS auditoria (
     creado     DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE SET NULL
 ) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS pagos (
+    id        INT AUTO_INCREMENT PRIMARY KEY,
+    pedido_id INT NOT NULL UNIQUE,  -- un pedido se cobra una sola vez
+    cajero_id INT NOT NULL,
+    total     INT NOT NULL,
+    medio     VARCHAR(20) NOT NULL,  -- Efectivo, Débito, Crédito, Transferencia
+    recibido  INT NULL,  -- solo en efectivo
+    creado    DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (pedido_id) REFERENCES pedidos(id),
+    FOREIGN KEY (cajero_id) REFERENCES usuarios(id)
+) ENGINE=InnoDB;

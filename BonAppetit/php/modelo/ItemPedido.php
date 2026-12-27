@@ -9,6 +9,8 @@ final class ItemPedido implements JsonSerializable
         public readonly int $precioUnitario,
     ) {}
 
+    public function subtotal(): int { return $this->cantidad * $this->precioUnitario; }
+
     public function jsonSerialize(): array
     {
         return ['plato_id' => $this->platoId, 'nombre' => $this->nombrePlato, 'cantidad' => $this->cantidad];

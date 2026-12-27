@@ -13,6 +13,7 @@ final class ControladorPersonal
     {
         $u = $this->autorizacion->personal($uid);
         return ['usuario' => $u->resumen(),
+                'ficha' => $this->funcionarios->buscarPorUsuario($u->id),  // solo la propia: el id sale de la sesion
                 'cargos' => array_map(fn(Cargo $c) => ['nombre' => $c->nombre(), 'descripcion' => $c->descripcion()], Cargo::todos()),
                 'generos' => Validador::GENEROS];
     }

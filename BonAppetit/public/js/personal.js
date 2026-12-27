@@ -135,13 +135,16 @@ class PantallaPersonal extends PantallaConSesion {
   }
 
   async iniciar() {
-    const { usuario, cargos, generos } = await this.api.pedir('yo');
+    const { usuario, ficha, cargos, generos } = await this.api.pedir('yo');
     this.yo = usuario;
     this.porId('f-cargo').replaceChildren(...opciones(cargos.map((c) => c.nombre), 'Todos los cargos'));
     this.dialogoFuncionario.llenar(cargos, generos);
     this.dialogoSolicitud.llenar(generos);
     if (!this.yo.puedeGestionar) {
-      this.porId('resumen').textContent = 'Desde aquí puede solicitar el cambio de sus datos personales.';
+      this.porId('titulo').textContent = 'Mis datos';
+      this.porId('resumen').textContent = 'Si hay un error en su nombre, apellidos, género o RUT, puede solicitar el cambio.';
+      this.dibujarFicha('mi-ficha', ficha);
+      this.porId('v-mios').hidden = false;
       return;
     }
     this.porId('abrir-nuevo').hidden = false;
@@ -179,6 +182,8 @@ class PantallaPersonal extends PantallaConSesion {
   filaFuncionario(f) {
     const boton = el('button', { class: 'boton chico ' + (f.activo ? 'peligro' : ''), type: 'button', texto: f.activo ? 'Desactivar' : 'Reactivar' });
     boton.onclick = () => this.cambiarEstado(f);
+    const ver = el('button', { class: 'boton chico', type: 'button', texto: 'Ver datos', 'aria-label': `Ver los datos de ${f.nombres} ${f.apellidos}` });
+    ver.onclick = () => this.verFicha(f);
     return el('tr', f.activo ? {} : { class: 'inactivo' },
       el('td', {}, el('div', { class: 'quien' },
         el('div', { class: 'avatar', 'aria-hidden': 'true', texto: (f.nombres[0] + f.apellidos[0]).toUpperCase() }),
@@ -187,7 +192,24 @@ class PantallaPersonal extends PantallaConSesion {
       el('td', {}, el('span', { class: 'etiqueta' + (f.cargo === 'Administrador' ? ' oscura' : ''), texto: f.cargo })),
       el('td', { texto: f.telefono }),
       el('td', {}, el('span', { class: 'etiqueta' + (f.activo ? '' : ' gris'), texto: f.activo ? 'Activo' : 'Inactivo' })),
-      el('td', { class: 'derecha' }, boton));
+      el('td', { class: 'derecha' }, ver, ' ', boton));
+  }
+
+  verFicha(f) {
+    this.porId('t-ficha').textContent = `Datos de ${f.nombres} ${f.apellidos}`;
+    this.dibujarFicha('ficha', f);
+    this.porId('dlg-ficha').showModal();
+  }
+
+  // Todos los datos de la ficha, solo para leer: la usan el dialogo y "Mis datos".
+  dibujarFicha(id, f) {
+    const [anio, mes, dia] = f.nacimiento.split('-');
+    const datos = {
+      'Nombres': f.nombres, 'Apellidos': f.apellidos, 'RUT': f.rut, 'Fecha de nacimiento': `${dia}-${mes}-${anio}`, 'Género': f.genero,
+      'Teléfono': f.telefono, 'Correo': f.correo, 'Contacto de emergencia': f.emergencia,
+      'Cargo': f.cargo, 'Usuario para entrar': f.usuario, 'Estado': f.activo ? 'Activo' : 'Inactivo',
+    };
+    this.porId(id).replaceChildren(...Object.entries(datos).flatMap(([nombre, valor]) => [el('dt', { texto: nombre }), el('dd', { texto: valor || '—' })]));
   }
 
   async cambiarEstado(f) {

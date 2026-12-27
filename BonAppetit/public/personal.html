@@ -10,7 +10,7 @@
 <body class="fondo-beige">
   <div class="principal">
     <header class="barra">
-      <div><h1>Administración de personal</h1><p class="suave" id="resumen"></p></div>
+      <div><h1 id="titulo">Administración de personal</h1><p class="suave" id="resumen"></p></div>
       <div class="botones" style="margin:0">
         <button class="boton" id="abrir-solicitud" type="button">Solicitar cambio de mis datos</button>
         <button class="boton primario" id="abrir-nuevo" type="button" hidden>Nuevo funcionario</button>
@@ -25,6 +25,8 @@
         <button class="filtro" type="button" role="tab" data-vista="req">Solicitudes <span class="etiqueta" id="n-req">0</span></button>
         <button class="filtro" type="button" role="tab" data-vista="log" id="pestana-log" hidden>Auditoría</button>
       </div>
+
+      <section class="panel mis-datos" id="v-mios" hidden><dl class="ficha" id="mi-ficha"></dl></section>
 
       <section id="v-staff" hidden>
         <form class="acciones" id="filtros" role="search">
@@ -87,6 +89,12 @@
         <button class="boton primario" type="submit">Registrar</button>
       </div>
     </form>
+  </dialog>
+
+  <dialog id="dlg-ficha" aria-labelledby="t-ficha">
+    <h2 id="t-ficha"></h2>
+    <dl class="ficha" id="ficha"></dl>
+    <div class="botones"><button class="boton" type="button" data-cerrar>Cerrar</button></div>
   </dialog>
 
   <dialog id="dlg-solicitud" aria-labelledby="t-solicitud">

@@ -9,7 +9,7 @@ class PantallaPedidos extends PantallaConSesion {
   constructor() {
     super('pedidos');
     this.formulario = new Formulario('form-pedido', () => this.crear());
-    this.porId('abrir-form').onclick = () => this.ver(true);
+    this.porId('abrir-form').onclick = () => { this.ver(true); this.intentar(() => this.cargarPlatos()); };
     this.porId('volver').onclick = () => this.ver(false);
     this.intentar(() => this.iniciar());
   }
@@ -17,15 +17,24 @@ class PantallaPedidos extends PantallaConSesion {
   async iniciar() {
     this.sesion = (await this.api.pedir('sesion')).sesion;
     if (this.sesion.rol === 'Cliente') this.porId('subtitulo').textContent = 'Solo ves los pedidos hechos con tu código';
-    if (this.sesion.puedeCrearPedidos) {
-      const { platos } = await this.api.pedir('platos-pedido');
-      this.porId('lineas').replaceChildren(...platos.map((p) =>
-        el('label', {}, `${p.nombre} · ${pesos(p.precio)}`,
-          el('input', { type: 'number', min: 0, max: 20, value: 0, 'data-plato': p.id, 'aria-label': 'Cantidad de ' + p.nombre }))));
-    }
     this.ver(false);
     await this.cargar();
-    setInterval(() => this.cargar().catch(() => {}), 10000);
+    setInterval(() => (this.formulario.form.hidden ? this.cargar() : this.cargarPlatos()).catch(() => {}), 10000);
+  }
+
+  // Los platos que se pueden pedir. Se vuelven a leer al abrir el formulario y mientras esta abierto, asi aparece un plato recien creado.
+  async cargarPlatos() {
+    const { platos } = await this.api.pedir('platos-pedido');
+    const version = JSON.stringify(platos);
+    if (version === this.versionPlatos) return;  // sin cambios: no se toca lo que se esta escribiendo
+    this.versionPlatos = version;
+    const lineas = this.porId('lineas');
+    const cantidades = Object.fromEntries([...lineas.querySelectorAll('[data-plato]')].map((i) => [i.dataset.plato, i.value]));
+    lineas.replaceChildren(...platos.map((p) => {
+      const cantidad = el('input', { type: 'number', min: 0, max: 20, value: 0, 'data-plato': p.id, 'aria-label': 'Cantidad de ' + p.nombre });
+      if (cantidades[p.id]) cantidad.value = cantidades[p.id];  // no como atributo: al limpiar el formulario debe volver a 0
+      return el('label', {}, `${p.nombre} · ${pesos(p.precio)}`, cantidad);
+    }));
   }
 
   // Alterna entre el formulario de pedido nuevo y el flujo.

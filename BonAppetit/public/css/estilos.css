@@ -424,3 +424,17 @@ body.carta .recomendado { background: var(--blanco); border: 1px solid var(--bei
 .estrella.on { color: #F5B400; }
 .msg-estrellas { margin-left: 10px; color: #B42318; font-size: 13px; }
 @media (max-width: 700px) { .fila-calificar { grid-template-columns: 80px 1fr; } .fila-opinion { grid-column: 1 / -1; } }
+
+/* ---------- caja ---------- */
+.cuentas { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; align-items: start; }
+.cuentas .renglon, #detalle-cobro .renglon { padding: 6px 0; font-size: 14px; }
+.renglon small { display: block; color: var(--gris); }
+#totales .numero { margin-bottom: 12px; }
+.separado { margin-top: 18px; }
+.aviso-cobro { font-size: 16px; font-weight: 600; margin-bottom: 16px; }
+
+/* ---------- ficha de un funcionario ---------- */
+.mis-datos { max-width: 640px; }
+.ficha { display: grid; grid-template-columns: auto 1fr; margin: 0; }
+.ficha dt, .ficha dd { margin: 0; padding: 9px 0; border-bottom: 1px solid var(--borde); overflow-wrap: anywhere; }
+.ficha dt { color: var(--gris); font-size: 14px; padding-right: 24px; }

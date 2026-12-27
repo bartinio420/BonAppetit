@@ -60,6 +60,7 @@ class BarraLateral {
       return [['carta.html', 'Carta'], ['pedidos.html', 'Mis pedidos'], ['recomendador.html', 'Recomendador'], ['calificar.html', 'Calificar platos'], ['perfil.html', 'Mi perfil']];
     }
     return [
+      ...(sesion.puedeCobrar ? [['caja.html', 'Caja']] : []),
       ['pedidos.html', 'Pedidos'],
       ...(sesion.puedeValidarAlergenos ? [['cocina.html', 'Validación']] : []),
       ['personal.html', sesion.puedeGestionar ? 'Personal' : 'Mis datos'],

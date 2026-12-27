@@ -12,6 +12,7 @@ abstract class Cargo
     public function puedeValidarAlergenos(): bool { return false; }  // solo cocina valida los alergenos
     public function puedeCrearPedidos(): bool { return true; }       // todos menos cocina
     public function puedeAvanzarPedidos(): bool { return false; }    // solo cocina
+    public function puedeCobrar(): bool { return false; }            // cobrar pedidos y ver las ventas del dia
     public function paginaInicio(): string { return 'pedidos.html'; }
 
     /** Lo que este cargo puede hacer, para dibujar el menu y los botones. Los permisos reales los revisa Autorizacion en cada accion. */
@@ -19,7 +20,8 @@ abstract class Cargo
     {
         return ['puedeGestionar' => $this->puedeGestionarPersonal(), 'puedeAuditar' => $this->puedeVerAuditoria(),
                 'puedeValidarAlergenos' => $this->puedeValidarAlergenos(),
-                'puedeCrearPedidos' => $this->puedeCrearPedidos(), 'puedeAvanzarPedidos' => $this->puedeAvanzarPedidos()];
+                'puedeCrearPedidos' => $this->puedeCrearPedidos(), 'puedeAvanzarPedidos' => $this->puedeAvanzarPedidos(),
+                'puedeCobrar' => $this->puedeCobrar()];
     }
 
     /** Fabrica: la subclase que corresponde al nombre guardado en la base de datos. */
@@ -49,6 +51,7 @@ final class Administrador extends Cargo
     public function puedeExportar(): bool { return true; }
     public function puedeEntrenar(): bool { return true; }
     public function puedeAdministrarMenu(): bool { return true; }
+    public function puedeCobrar(): bool { return true; }
 }
 
 final class RecursosHumanos extends Cargo
@@ -84,6 +87,8 @@ final class Cajero extends Cargo
 {
     public function nombre(): string { return 'Cajero'; }
     public function descripcion(): string { return 'Cobro de pedidos y ventas del turno.'; }
+    public function puedeCobrar(): bool { return true; }
+    public function paginaInicio(): string { return 'caja.html'; }
 }
 
 final class OperadorFoodTruck extends Cargo

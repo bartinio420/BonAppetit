@@ -7,6 +7,12 @@ final class RepositorioPedidos extends Repositorio
         return $clienteId === null ? $this->leer('') : $this->leer('WHERE cliente_id = ?', [$clienteId]);
     }
 
+    /** Los que todavia no tienen un pago, en cualquier fase. @return Pedido[] */
+    public function porCobrar(): array
+    {
+        return $this->leer("WHERE estado <> 'Cancelado' AND NOT EXISTS (SELECT 1 FROM pagos g WHERE g.pedido_id = pedidos.id)");
+    }
+
     public function buscar(int $id): ?Pedido
     {
         return $this->leer('WHERE id = ?', [$id])[0] ?? null;

@@ -18,6 +18,7 @@ final class Funcionario implements JsonSerializable
         public readonly string $correo,
         public readonly Cargo $cargo,
         private bool $activo = true,
+        public readonly string $usuario = '',  // con lo que entra: su RUT, salvo las cuentas de prueba
     ) {}
 
     public function nombreCompleto(): string
@@ -74,7 +75,8 @@ final class Funcionario implements JsonSerializable
     {
         return ['id' => $this->id, 'nombres' => $this->nombres, 'apellidos' => $this->apellidos, 'rut' => $this->rut,
                 'nacimiento' => $this->nacimiento, 'telefono' => $this->telefono, 'emergencia' => $this->emergencia,
-                'genero' => $this->genero, 'correo' => $this->correo, 'cargo' => $this->cargo->nombre(), 'activo' => $this->activo];
+                'genero' => $this->genero, 'correo' => $this->correo, 'cargo' => $this->cargo->nombre(), 'activo' => $this->activo,
+                'usuario' => $this->usuario];
     }
 
     private function exigirCambiable(string $campo): void

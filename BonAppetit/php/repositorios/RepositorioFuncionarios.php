@@ -4,7 +4,7 @@ final class RepositorioFuncionarios extends Repositorio
 {
     /** Con esto y armar() se lee un Funcionario; tambien lo usa RepositorioSolicitudes. */
     public const COLUMNAS = "f.id, f.usuario_id, f.nombres, f.apellidos, f.rut, f.nacimiento, f.telefono,
-        f.emergencia, f.genero, COALESCE(u.correo, '') AS correo, f.cargo, f.activo";
+        f.emergencia, f.genero, COALESCE(u.correo, '') AS correo, f.cargo, f.activo, u.usuario";
     public const TABLAS = 'funcionarios f JOIN usuarios u ON u.id = f.usuario_id';
 
     private const SELECT = 'SELECT ' . self::COLUMNAS . ' FROM ' . self::TABLAS . ' ';
@@ -85,6 +85,6 @@ final class RepositorioFuncionarios extends Repositorio
     public static function armar(array $f): Funcionario
     {
         return new Funcionario($f['id'], $f['usuario_id'], $f['nombres'], $f['apellidos'], $f['rut'], $f['nacimiento'], $f['telefono'],
-            $f['emergencia'], $f['genero'], $f['correo'], Cargo::crear($f['cargo']), (bool) $f['activo']);
+            $f['emergencia'], $f['genero'], $f['correo'], Cargo::crear($f['cargo']), (bool) $f['activo'], $f['usuario']);
     }
 }

@@ -9,7 +9,7 @@ COPY BonAppetit/src src
 RUN g++ -std=c++17 -O2 $(mariadb_config --include) $(find src -name '*.cpp') -o BonAppetit.exe $(mariadb_config --libs)
 
 FROM php:8.3-apache-bookworm
-RUN apt-get update && apt-get install -y --no-install-recommends mariadb-server libmariadb3 \
+RUN apt-get update && apt-get install -y --no-install-recommends mariadb-server libmariadb3 tzdata \
  && rm -rf /var/lib/apt/lists/* && docker-php-ext-install pdo_mysql
 WORKDIR /app
 COPY BonAppetit/php BonAppetit/php
@@ -22,5 +22,6 @@ COPY arranque.sh demo.sql despliegue/
 RUN sed -i 's#/var/www/html#/app/BonAppetit/public#' /etc/apache2/sites-available/000-default.conf \
  && printf '<Directory /app/BonAppetit/public>\n  Require all granted\n  Options -Indexes\n  DirectoryIndex login.html\n</Directory>\nServerName localhost\n' > /etc/apache2/conf-enabled/bonappetit.conf \
  && sed -i 's/\r$//' despliegue/arranque.sh
-ENV PORT=10000
+# Hora de Chile: la caja cuenta las ventas del dia
+ENV PORT=10000 TZ=America/Santiago
 CMD ["bash", "despliegue/arranque.sh"]

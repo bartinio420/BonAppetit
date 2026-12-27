@@ -32,6 +32,8 @@ final class Pedido implements JsonSerializable
     /** @return ItemPedido[] */
     public function items(): array { return $this->items; }
 
+    public function total(): int { return array_sum(array_map(fn(ItemPedido $i) => $i->subtotal(), $this->items)); }
+
     public function jsonSerialize(): array
     {
         return ['id' => $this->id, 'cliente' => $this->cliente, 'cliente_id' => $this->clienteId,

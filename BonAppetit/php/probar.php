@@ -35,6 +35,16 @@ $comprobar('Preparacion -> Cocinando -> Listo', $pedido->estado() === EstadoPedi
 $comprobar('un pedido listo no avanza', $error(fn() => $pedido->avanzar()) === 409);
 $comprobar('un pedido cancelado no avanza', $error(fn() => (new Pedido(1, 4, '', EstadoPedido::Cancelado))->avanzar()) === 409);
 
+// Pago: el total sale del pedido, el efectivo debe alcanzar y solo el cajero o el administrador cobran
+$comprobar('el total suma cantidad por precio', $pedido->total() === 18000);
+$comprobar('el efectivo debe alcanzar', $error(fn() => Pago::cobrar($pedido, MedioPago::Efectivo, 17999)) === 400
+    && $error(fn() => Pago::cobrar($pedido, MedioPago::Efectivo, null)) === 400);
+$comprobar('calcula el vuelto', Pago::cobrar($pedido, MedioPago::Efectivo, 20000)->vuelto() === 2000);
+$comprobar('con tarjeta no hay vuelto', Pago::cobrar($pedido, MedioPago::Debito, 50000)->vuelto() === 0);
+$comprobar('un pedido cancelado no se cobra', $error(fn() => Pago::cobrar(new Pedido(1, 4, '', EstadoPedido::Cancelado), MedioPago::Debito, null)) === 409);
+$comprobar('solo Cajero y Administrador cobran', array_map(fn(Cargo $c) => $c->nombre(),
+    array_values(array_filter(Cargo::todos(), fn(Cargo $c) => $c->puedeCobrar()))) === ['Administrador', 'Cajero']);
+
 // Plato: queda validado por quien lo reviso, y la carta dice si Cocina confirmo los alergenos
 $comprobar('la carta avisa que faltan por confirmar', $plato->enCarta()['alergenos'] === [1] && $plato->enCarta()['validado'] === false);
 $plato->validar([2, 3], new Personal(9, '', 'Coci', null, new Cocina));
@@ -80,7 +90,8 @@ $comprobar('una solicitud se resuelve una sola vez', $error(fn() => $solicitud->
 
 // Usuario, Cargo y Credencial
 $comprobar('cada usuario abre su pagina', (new Cliente(4, '', '', null))->paginaInicio() === 'carta.html'
-    && $admin->paginaInicio() === 'pedidos.html' && (new Personal(9, '', '', null, new Cocina))->paginaInicio() === 'cocina.html');
+    && $admin->paginaInicio() === 'pedidos.html' && (new Personal(9, '', '', null, new Cocina))->paginaInicio() === 'cocina.html'
+    && (new Personal(9, '', '', null, new Cajero))->paginaInicio() === 'caja.html');
 $comprobar('solo el Administrador exporta y entrena', array_map(fn(Cargo $c) => $c->nombre(),
     array_values(array_filter(Cargo::todos(), fn(Cargo $c) => $c->puedeExportar() || $c->puedeEntrenar()))) === ['Administrador']);
 $comprobar('cada cargo se crea por su nombre', array_map(fn(Cargo $c) => Cargo::crear($c->nombre())::class, Cargo::todos())

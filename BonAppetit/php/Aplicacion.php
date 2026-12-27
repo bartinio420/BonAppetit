@@ -50,12 +50,14 @@ final class Aplicacion
         $repoSolicitudes = new RepositorioSolicitudes($bd);
         $repoAuditoria = new RepositorioAuditoria($bd);
         $repoReportes = new RepositorioReportes($bd);
+        $repoPagos = new RepositorioPagos($bd);
         $autorizacion = new Autorizacion($repoUsuarios);
 
         $acceso = new ControladorSesion($sesion, $repoUsuarios, $autorizacion);
         $perfil = new ControladorPerfil($repoUsuarios, $repoPerfiles, $repoAlergenos, $autorizacion);
         $carta = new ControladorCarta($repoPlatos);
         $pedidos = new ControladorPedidos($repoPedidos, $repoPlatos, $repoUsuarios, $autorizacion);
+        $caja = new ControladorCaja($repoPedidos, $repoPagos, $repoAuditoria, $autorizacion);
         $valoraciones = new ControladorValoraciones($repoValoraciones);
         $recomendador = new ControladorRecomendador($nucleo, $autorizacion);
         $cocina = new ControladorCocina($repoPlatos, $repoAlergenos, $repoAuditoria, $autorizacion);
@@ -78,6 +80,8 @@ final class Aplicacion
             'GET platos-pedido'   => ['platos' => $pedidos->platos($sesion->exigir())],
             'POST pedido'         => $pedidos->crear($sesion->exigir(), $datos) ?? ['mensaje' => 'Pedido creado'],
             'POST pedido-avanzar' => $pedidos->avanzar($sesion->exigir(), $datos) ?? ['mensaje' => 'Pedido actualizado'],
+            'GET caja'            => $caja->ver($sesion->exigir('Personal')),
+            'POST cobrar'         => ['mensaje' => $caja->cobrar($sesion->exigir('Personal'), $datos)],
             'GET menu'        => ['menu' => $valoraciones->menuConMisNotas($sesion->exigir())],
             'POST valorar'    => $valoraciones->valorar($sesion->exigir(), $datos) ?? ['mensaje' => 'Gracias por tu opinión'],
             'POST recomendar' => ['recomendaciones' => $recomendador->recomendar($sesion->exigir(), $datos)],
